@@ -1,0 +1,4 @@
+invoice_number,vendor,period_start,period_end,line_no,kind,person,role,ticket,hours,rate,amount,milestone,description
+INV-T13,vendor-trap,2026-11-01,2026-11-30,1,TM,alice,dev,chk-1,8,120.00,960.00,,Lowercase key
+INV-T13,vendor-trap,2026-11-01,2026-11-30,2,TM,bob,qa,Chk-2,4,90.00,360.00,,Mixed-case key
+INV-T13,vendor-trap,2026-11-01,2026-11-30,3,TM,alice,dev,chk-3,2,120.00,240.00,,Lowercase key already paid

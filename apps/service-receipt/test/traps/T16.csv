@@ -1,0 +1,4 @@
+invoice_number,vendor,period_start,period_end,line_no,kind,person,role,ticket,hours,rate,amount,milestone,description
+INV-T16,vendor-trap,2026-11-01,2026-11-30,1,MILESTONE,,,,,,2400.00,M1,Sev-1 bugs at most 5
+INV-T16,vendor-trap,2026-11-01,2026-11-30,2,MILESTONE,,,,,,1200.00,M2,Sev-1 bugs at most 3
+INV-T16,vendor-trap,2026-11-01,2026-11-30,3,MILESTONE,,,,,,2400.00,M1,Sev-1 bugs at most 5

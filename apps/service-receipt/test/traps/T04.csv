@@ -1,0 +1,4 @@
+invoice_number,vendor,period_start,period_end,line_no,kind,person,role,ticket,hours,rate,amount,milestone,description
+INV-T04,vendor-trap,2026-11-01,2026-11-30,1,TM,alice,dev,CHK-1,8,120.00,960.00,,Search index
+INV-T04,vendor-trap,2026-11-01,2026-11-30,2,TM,carol,dev,CHK-2,8,120.01,960.08,,Search ranking
+INV-T04,vendor-trap,2026-11-01,2026-11-30,3,TM,bob,qa,CHK-3,8,89.99,719.92,,Search test pass

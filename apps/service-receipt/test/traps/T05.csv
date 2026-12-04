@@ -1,0 +1,4 @@
+invoice_number,vendor,period_start,period_end,line_no,kind,person,role,ticket,hours,rate,amount,milestone,description
+INV-T05,vendor-trap,2026-11-01,2026-11-30,1,TM,alice,devv,CHK-1,8,120.00,960.00,,Login page
+INV-T05,vendor-trap,2026-11-01,2026-11-30,2,TM,carol,devv,CHK-3,8,150.00,1200.00,,Login API
+INV-T05,vendor-trap,2026-11-01,2026-11-30,3,TM,bob,qa,CHK-2,4,90.00,360.00,,Login test pass

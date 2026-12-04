@@ -1,0 +1,5 @@
+invoice_number,vendor,period_start,period_end,line_no,kind,person,role,ticket,hours,rate,amount,milestone,description
+INV-T12,vendor-trap,2026-11-01,2026-11-30,1,TM,alice,dev,CHK-999,8,120.00,960.00,,Ticket nobody can find
+INV-T12,vendor-trap,2026-11-01,2026-11-30,2,TM,bob,qa,CHK-404,4,90.00,360.00,,Ticket that does not exist
+INV-T12,vendor-trap,2026-11-01,2026-11-30,3,TM,alice,dev,OPS-1,2,120.00,240.00,,Ops project work
+INV-T12,vendor-trap,2026-11-01,2026-11-30,4,TM,alice,dev,CHK-1,1,120.00,120.00,,In-scope control

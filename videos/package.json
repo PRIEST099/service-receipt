@@ -1,0 +1,25 @@
+{
+  "name": "codegeist-videos",
+  "private": true,
+  "description": "Demo videos for Service Receipt and The Advocate: Remotion scenes, Kokoro narration.",
+  "scripts": {
+    "voice": "node scripts/voice.mjs",
+    "studio": "remotion studio src/index.ts",
+    "render:sr": "remotion render src/index.ts ServiceReceipt out/service-receipt.mp4",
+    "render:adv": "remotion render src/index.ts Advocate out/the-advocate.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.544",
+    "@remotion/google-fonts": "4.0.544",
+    "@remotion/media-utils": "4.0.544",
+    "@remotion/transitions": "4.0.544",
+    "kokoro-js": "1.2.1",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.544"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}

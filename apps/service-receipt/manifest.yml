@@ -1,0 +1,196 @@
+# Service Receipt: M3 (admin page, sr-gate validator, issue-updated trigger, seed queue on M2's SQL schema,
+# match queue and issue panel) plus the Rovo agent "Checkweigher" and its MCP server (DECISIONS.md M5-1) and the
+# Teamwork Graph connector "Service Receipt receipts" with its read scopes (DECISIONS.md M5-2). The graph scopes
+# make installation need an organization admin.
+# The `sql` module and the core scope list must exist from the first deploy (adding either later is a major
+# version; ARCHITECTURE.md section 5, SHARED.md section 2). Rovo modules add no scopes. llm and the assignable
+# agent stay out.
+modules:
+  sql:
+    - key: main
+      engine: mysql
+  jira:issuePanel:
+    - key: sr-panel
+      resource: panel
+      render: native
+      resolver:
+        function: res-panel
+      title: Service Receipt
+      icon: resource:sr-assets;receipt.svg
+      viewportSize: xlarge
+  jira:adminPage:
+    - key: sr-admin
+      resource: admin
+      render: native
+      resolver:
+        function: res-admin
+      title: Service Receipt
+  jira:workflowValidator:
+    - key: sr-gate
+      name: Service Receipt gate
+      description: Refuses "Short-pay approved" and "Invoice closed" while either side still owes the other an answer, or while lines are unresolved.
+      function: gate
+      projectTypes:
+        - company-managed
+        - team-managed
+  rovo:agent:
+    - key: checkweigher
+      name: Checkweigher
+      description: Explains what a vendor invoice was billed for and where it stands, line by line, from Jira work items, worklogs and the statement of work.
+      prompt: resource:sr-prompts;agent-prompt.txt
+      conversationStarters:
+        - Where does this invoice stand?
+        - What still blocks the short-pay?
+        - How does this vendor usually bill?
+      actions:
+        - get-receipt
+        - billed-for
+        - vendor-scorecard
+  rovo:mcp:
+    - key: service-receipt-mcp
+      name: Service Receipt
+      tools:
+        - get-receipt
+        - billed-for
+        - vendor-scorecard
+  action:
+    - key: get-receipt
+      name: Get receipt
+      function: act-receipt
+      actionVerb: GET
+      description: Where a vendor invoice stands, its totals, the flagged lines with the reasons, what each side still owes, and whether release, short-pay and close are allowed.
+      inputs:
+        issueKey:
+          title: Invoice work item key
+          type: string
+          required: false
+          description: Jira work item key of the invoice, for example SRVI-1. Optional when asked from the work item.
+    - key: billed-for
+      name: Billed for
+      function: act-billed
+      actionVerb: GET
+      description: Every invoice line that billed a Jira ticket, with hours, person, amount, findings and what was paid.
+      inputs:
+        ticketKey:
+          title: Ticket key
+          type: string
+          required: false
+          description: Jira work item key of the ticket that was billed, for example CHK-14. Optional when asked from that ticket.
+    - key: vendor-scorecard
+      name: Vendor scorecard
+      function: act-scorecard
+      actionVerb: GET
+      description: How the vendor of an invoice bills over all their invoices, the clean line rate, how often the buyer lost a contest, and totals.
+      inputs:
+        issueKey:
+          title: Invoice work item key
+          type: string
+          required: false
+          description: Jira work item key of one of the vendor's invoices, for example SRVI-1. Optional when asked from the work item.
+  graph:connector:
+    - key: sr-receipts
+      name: Service Receipt receipts
+      icons:
+        light: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjg0NUEiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik02IDJoMTJ2MjBsLTMtMi0zIDItMy0yLTMgMnoiLz48cGF0aCBkPSJNOSA3aDZNOSAxMWg2TTkgMTVoNCIvPjwvc3ZnPgo=
+        dark: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0QkNFOTciIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik02IDJoMTJ2MjBsLTMtMi0zIDItMy0yLTMgMnoiLz48cGF0aCBkPSJNOSA3aDZNOSAxMWg2TTkgMTVoNCIvPjwvc3ZnPgo=
+      objectTypes:
+        - atlassian:document
+      capabilities:
+        replicatesPermissions: true
+        syncFidelity: mirror
+        supportsIncrementalSync: true
+      datasource:
+        onConnectionChange:
+          function: graph-conn
+  consumer:
+    - key: seed-consumer
+      queue: seed-q
+      function: seed-worker
+    - key: match-consumer
+      queue: match-q
+      function: match-worker
+    - key: migrate-consumer
+      queue: migrate-q
+      function: migrate
+  trigger:
+    - key: installed-trigger
+      function: on-installed
+      events:
+        - avi:forge:installed:app
+        - avi:forge:upgraded:app
+    - key: issue-updated-trigger
+      function: on-issue-updated
+      events:
+        - avi:jira:updated:issue
+    - key: issue-deleted-trigger
+      function: on-issue-deleted
+      events:
+        - avi:jira:deleted:issue
+  scheduledTrigger:
+    - key: hourly
+      function: migrate-guard
+      interval: hour
+  function:
+    - key: res-panel
+      handler: index.resPanel
+    - key: res-admin
+      handler: index.resAdmin
+    - key: gate
+      handler: index.gate
+    - key: on-issue-updated
+      handler: index.onIssueUpdated
+    - key: seed-worker
+      handler: index.seedWorker
+      timeoutSeconds: 900
+    - key: match-worker
+      handler: index.matchWorker
+      timeoutSeconds: 900
+    - key: migrate
+      handler: index.migrate
+      timeoutSeconds: 900
+    - key: on-installed
+      handler: index.onInstalled
+    - key: migrate-guard
+      handler: index.migrateGuard
+    - key: act-receipt
+      handler: index.actReceipt
+    - key: act-billed
+      handler: index.actBilled
+    - key: act-scorecard
+      handler: index.actScorecard
+    - key: graph-conn
+      handler: index.onGraphConnection
+    - key: on-issue-deleted
+      handler: index.onIssueDeleted
+resources:
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: admin
+    path: src/frontend/admin.jsx
+  - key: sr-assets
+    path: assets
+  - key: sr-prompts
+    path: prompts
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - manage:jira-configuration
+    - manage:jira-project
+    - read:servicedesk-request
+    - write:servicedesk-request
+    - storage:app
+    - write:object:jira
+    - read:object:jira
+    - delete:object:jira
+    - read:graph:issue:jira
+    - read:graph:issue-comment:jira
+    - read:graph:pull-request:external
+    - read:graph:user:atlassian
+app:
+  runtime:
+    name: nodejs24.x
+  licensing:
+    enabled: false
+  id: ari:cloud:ecosystem::app/5b867793-6c39-43a6-9e52-25c929e62b3a

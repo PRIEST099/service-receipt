@@ -1,0 +1,5 @@
+invoice_number,vendor,period_start,period_end,line_no,kind,person,role,ticket,hours,rate,amount,milestone,description
+INV-T19,vendor-trap,2026-11-01,2026-11-30,1,TM,alice,dev,CHK-1,16,$120.00,"$1,920.00",,Dollar signs and a thousands comma
+INV-T19,vendor-trap,2026-11-01,2026-11-30,2,MILESTONE,,,,,,"$2,400.00",M1,Milestone with a dollar amount
+INV-T19,vendor-trap,2026-11-01,2026-11-30,3,TM,bob,qa,CHK-2,4,€90.00,360.00,,Euro rate
+INV-T19,vendor-trap,2026-11-01,2026-11-30,4,TM,bob,qa,CHK-2,4,$90,$360,,Whole dollars

@@ -1,0 +1,242 @@
+{
+  "id": "sr",
+  "voice": "af_heart",
+  "scenes": [
+    {
+      "id": "hook",
+      "lines": [
+        {
+          "cap": "Every month, companies pay outside agencies for work, from an invoice.",
+          "say": "Every month, companies pay outside agencies for work, from an invoice."
+        },
+        {
+          "cap": "A long list of lines: who worked, on what, for how many hours.",
+          "say": "A long list of lines. Who worked, on what, for how many hours."
+        },
+        {
+          "cap": "But who actually checks each line?",
+          "say": "But who actually checks each line?"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "lines": [
+        {
+          "cap": "Usually, nobody can. Checking one invoice by hand means opening dozens of tickets and timesheets.",
+          "say": "Usually, nobody can. Checking one invoice by hand means opening dozens of tickets and timesheets."
+        },
+        {
+          "cap": "So invoices get paid as they are, mistakes and all.",
+          "say": "So invoices get paid as they are, mistakes and all."
+        },
+        {
+          "cap": "Or the whole invoice is frozen over one doubtful line, and the vendor waits weeks to be paid.",
+          "say": "Or the whole invoice is frozen over one doubtful line, and the vendor waits weeks to be paid."
+        },
+        {
+          "cap": "Nearly one in five supplier invoices already hits an exception in accounts payable, and in the UK late payment costs businesses almost £11 billion a year.",
+          "say": "Nearly one in five supplier invoices already hits an exception in accounts payable. And in the U K, late payment costs businesses almost eleven billion pounds a year."
+        }
+      ]
+    },
+    {
+      "id": "insight",
+      "lines": [
+        {
+          "cap": "Here is the thing: if your team works in Jira, the proof is already there.",
+          "say": "Here is the thing. If your team works in Jira, the proof is already there."
+        },
+        {
+          "cap": "Every ticket, every hour logged, every comment, every bug.",
+          "say": "Every ticket. Every hour logged. Every comment. Every bug."
+        }
+      ]
+    },
+    {
+      "id": "intro",
+      "lines": [
+        {
+          "cap": "Service Receipt is an app for Jira.",
+          "say": "Service Receipt is an app for Jira."
+        },
+        {
+          "cap": "It reads that proof, and checks every invoice line against it, before anyone pays.",
+          "say": "It reads that proof, and checks every invoice line against it, before anyone pays."
+        }
+      ]
+    },
+    {
+      "id": "submit",
+      "lines": [
+        {
+          "cap": "Let's watch it work. The vendor, Brightline Digital, sends its November invoice.",
+          "say": "Let's watch it work. The vendor, Brightline Digital, sends its November invoice."
+        },
+        {
+          "cap": "Thirty-four lines, $86,400. It arrives as a request in Jira.",
+          "say": "Thirty-four lines, eighty-six thousand, four hundred dollars. It arrives as a request in Jira."
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "lines": [
+        {
+          "cap": "Service Receipt checks each line against the work in Jira.",
+          "say": "Service Receipt checks each line against the work in Jira."
+        },
+        {
+          "cap": "Thirty lines match the work exactly. They turn green.",
+          "say": "Thirty lines match the work exactly. They turn green."
+        },
+        {
+          "cap": "Four don't. They turn amber, and each one says why, in plain English.",
+          "say": "Four don't. They turn amber, and each one says why, in plain English."
+        }
+      ]
+    },
+    {
+      "id": "flags",
+      "lines": [
+        {
+          "cap": "Line 17 was already paid on October's invoice. Billed twice.",
+          "say": "Line seventeen was already paid on October's invoice. Billed twice."
+        },
+        {
+          "cap": "Line 30 is work outside the agreed scope.",
+          "say": "Line thirty is work outside the agreed scope."
+        },
+        {
+          "cap": "Line 9: the person billed left no trace on that ticket.",
+          "say": "Line nine. The person billed left no trace on that ticket."
+        },
+        {
+          "cap": "And line 34 is a milestone fee, due only once critical bugs are under control. They are not, yet.",
+          "say": "And line thirty-four is a milestone fee, due only once critical bugs are under control. They are not, yet."
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "lines": [
+        {
+          "cap": "Now the important part: nothing clean waits for an argument.",
+          "say": "Now the important part. Nothing clean waits for an argument."
+        },
+        {
+          "cap": "One click releases the $77,280 nobody disputes, the same day.",
+          "say": "One click releases the seventy-seven thousand, two hundred and eighty dollars nobody disputes, the same day."
+        }
+      ]
+    },
+    {
+      "id": "bugs",
+      "lines": [
+        {
+          "cap": "When the team closes three critical bugs, Service Receipt re-checks Jira.",
+          "say": "When the team closes three critical bugs, Service Receipt re-checks Jira."
+        },
+        {
+          "cap": "The milestone is now earned, and the amount in dispute drops from $9,120 to $6,720.",
+          "say": "The milestone is now earned, and the amount in dispute drops from nine thousand, one hundred and twenty dollars, to six thousand, seven hundred and twenty."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "lines": [
+        {
+          "cap": "Can the buyer simply cut the rest? Not yet.",
+          "say": "Can the buyer simply cut the rest? Not yet."
+        },
+        {
+          "cap": "Last month, the vendor challenged a line, and the buyer never answered.",
+          "say": "Last month, the vendor challenged a line, and the buyer never answered."
+        },
+        {
+          "cap": "So when someone approves the short-pay, Jira itself refuses, and says exactly why.",
+          "say": "So when someone approves the short pay, Jira itself refuses, and says exactly why."
+        }
+      ]
+    },
+    {
+      "id": "fairpay",
+      "lines": [
+        {
+          "cap": "Fairness works both ways. Before anything is cut, Service Receipt looks for reasons a flagged line might be fine.",
+          "say": "Fairness works both ways. Before anything is cut, Service Receipt looks for reasons a flagged line might be fine."
+        },
+        {
+          "cap": "We call it Fair-Pay. On line 9, it found that Leo commented on a related ticket in the same epic. So the buyer pays the line.",
+          "say": "We call it Fair Pay. On line nine, it found that Leo commented on a related ticket, in the same epic. So the buyer pays the line."
+        },
+        {
+          "cap": "It can also ask the Teamwork Graph, which walks the ticket's epic and finds a comment on a related ticket that names Leo.",
+          "say": "It can also ask the Teamwork Graph, which walks the ticket's epic, and finds a comment on a related ticket that names Leo."
+        },
+        {
+          "cap": "On line 30, the vendor explains the work, and the buyer agrees.",
+          "say": "On line thirty, the vendor explains the work, and the buyer agrees."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "lines": [
+        {
+          "cap": "The buyer answers last month's contest, and now every question has an answer. The short-pay goes through: $4,800 for the line billed twice.",
+          "say": "The buyer answers last month's contest, and now every question has an answer. The short pay goes through. Four thousand, eight hundred dollars, for the line billed twice."
+        },
+        {
+          "cap": "The rest is released, and the invoice closes. $81,600 paid, every dollar tied to real work.",
+          "say": "The rest is released, and the invoice closes. Eighty-one thousand, six hundred dollars paid. Every dollar tied to real work."
+        }
+      ]
+    },
+    {
+      "id": "rovo",
+      "lines": [
+        {
+          "cap": "Anyone can also just ask. Checkweigher, the app's Rovo agent, answers from the receipt.",
+          "say": "Anyone can also just ask. Checkweigher, the app's Rovo agent, answers from the receipt."
+        },
+        {
+          "cap": "An organization admin connects it once. From then on, each receipt is also written to the Teamwork Graph, visible only to the people working on that invoice, and Rovo Search finds it.",
+          "say": "An organization admin connects it once. From then on, each receipt is also written to the Teamwork Graph, visible only to the people working on that invoice, and Rovo Search finds it."
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "lines": [
+        {
+          "cap": "Everything you just saw runs live on Jira Cloud, inside Jira's own screens and workflow.",
+          "say": "Everything you just saw runs live on Jira Cloud, inside Jira's own screens and workflow."
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "lines": [
+        {
+          "cap": "It is built entirely on Atlassian Forge: a Jira workflow gate, Forge SQL, a Teamwork Graph connector, a Rovo agent and an MCP server.",
+          "say": "It is built entirely on Atlassian Forge. A Jira workflow gate, Forge SQL, a Teamwork Graph connector, a Rovo agent, and an M C P server."
+        },
+        {
+          "cap": "No AI decides money. Nine plain rules, 974 automated tests, and every number can be traced.",
+          "say": "No A I decides money. Nine plain rules, nine hundred and seventy-four automated tests, and every number can be traced."
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "lines": [
+        {
+          "cap": "Service Receipt. Pay for the work that happened, and argue only about what is really in doubt.",
+          "say": "Service Receipt. Pay for the work that happened, and argue only about what is really in doubt."
+        }
+      ]
+    }
+  ]
+}

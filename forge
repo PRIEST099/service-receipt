@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs the project-pinned Forge CLI on the project-pinned Node 24 from any folder.
+# Usage: ./forge <command>   (from apps/<app>: ../../forge <command>)
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+PATH="$ROOT/node_modules/.bin:$PATH" exec forge "$@"

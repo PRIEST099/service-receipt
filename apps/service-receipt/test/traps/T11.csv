@@ -1,0 +1,4 @@
+invoice_number,vendor,period_start,period_end,line_no,kind,person,role,ticket,hours,rate,amount,milestone,description
+INV-T11,vendor-trap,2026-11-01,2026-11-30,1,TM,alice,dev,CHK-1,0,120.00,0.00,,Standby with no hours
+INV-T11,vendor-trap,2026-11-01,2026-11-30,2,TM,bob,qa,CHK-2,0,90.00,90.00,,Zero hours with an amount
+INV-T11,vendor-trap,2026-11-01,2026-11-30,3,TM,bob,qa,CHK-2,1,90.00,90.00,,Smoke test

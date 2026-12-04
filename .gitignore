@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+coverage/
+.forge/
+.env
+.env.*
+*.log
+.DS_Store
+videos/out/
+videos/public/rec/
+videos/public/voice/
+videos/recorder/.chrome/
+videos/recorder/.profile/
+videos/recorder/.frames/

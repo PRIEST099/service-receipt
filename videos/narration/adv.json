@@ -1,0 +1,217 @@
+{
+  "id": "adv",
+  "voice": "af_bella",
+  "scenes": [
+    {
+      "id": "hook",
+      "lines": [
+        {
+          "cap": "Your home insurance claim is declined. The letter says: clause 4.7, gradual leaks are not covered.",
+          "say": "Your home insurance claim is declined. The letter says: clause four point seven. Gradual leaks are not covered."
+        },
+        {
+          "cap": "But when you bought the policy, clause 4.7 did not exist.",
+          "say": "But when you bought the policy, clause four point seven did not exist."
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "lines": [
+        {
+          "cap": "Policy wording changes over time. Each version is called an edition.",
+          "say": "Policy wording changes over time. Each version is called an edition."
+        },
+        {
+          "cap": "What binds you is the edition you agreed to, not the one on the website today.",
+          "say": "What binds you is the edition you agreed to, not the one on the website today."
+        },
+        {
+          "cap": "It really happens: the Financial Ombudsman has ruled on a claim declined with an exclusion that wasn't in the customer's edition. The insurer admitted it \"quoted the wrong policy\".",
+          "say": "It really happens. The Financial Ombudsman has ruled on a claim declined with an exclusion that wasn't in the customer's edition. The insurer admitted it quoted the wrong policy."
+        },
+        {
+          "cap": "In 2024/25 the ombudsman upheld 41% of buildings-insurance complaints, and each case can cost the insurer up to £680 in fees, before any redress.",
+          "say": "In twenty twenty-four to twenty-five, the ombudsman upheld forty-one percent of buildings insurance complaints. And each case can cost the insurer up to six hundred and eighty pounds in fees, before any redress."
+        }
+      ]
+    },
+    {
+      "id": "intro",
+      "lines": [
+        {
+          "cap": "The Advocate is an app for Jira and Confluence.",
+          "say": "The Advocate is an app for Jira and Confluence."
+        },
+        {
+          "cap": "Before a claim is declined, it builds the strongest honest case for the customer.",
+          "say": "Before a claim is declined, it builds the strongest honest case for the customer."
+        },
+        {
+          "cap": "And Jira will not let the decline go out until a person has answered every argument.",
+          "say": "And Jira will not let the decline go out, until a person has answered every argument."
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "lines": [
+        {
+          "cap": "First, the terms. The policy wording lives in Confluence, and every edit is kept in the page history.",
+          "say": "First, the terms. The policy wording lives in Confluence, and every edit is kept in the page history."
+        },
+        {
+          "cap": "The Advocate reads that history into four editions, E1 to E4, each with the date it took effect.",
+          "say": "The Advocate reads that history into four editions, E one to E four, each with the date it took effect."
+        }
+      ]
+    },
+    {
+      "id": "propose",
+      "lines": [
+        {
+          "cap": "Now, claim CLM-1: water damage, £12,845. A handler proposes to decline it.",
+          "say": "Now, claim C L M one. Water damage, twelve thousand, eight hundred and forty-five pounds. A handler proposes to decline it."
+        },
+        {
+          "cap": "The Advocate reviews it at once. The customer agreed to edition E3. The decline quotes E4.",
+          "say": "The Advocate reviews it at once. The customer agreed to edition E three. The decline quotes E four."
+        }
+      ]
+    },
+    {
+      "id": "arguments",
+      "lines": [
+        {
+          "cap": "It finds three arguments for the customer, and gives this decline an overturn risk score of 78 out of 100.",
+          "say": "It finds three arguments for the customer, and gives this decline an overturn risk score of seventy-eight, out of a hundred."
+        },
+        {
+          "cap": "One: clause 4.7 is not in the wording the customer agreed to. This one is decisive.",
+          "say": "One. Clause four point seven is not in the wording the customer agreed to. This one is decisive."
+        },
+        {
+          "cap": "Two: three earlier, similar cases on this clause went the customer's way.",
+          "say": "Two. Three earlier, similar cases on this clause went the customer's way."
+        },
+        {
+          "cap": "Three: the decline says the leak was gradual, but there is no plumber's report on file.",
+          "say": "Three. The decline says the leak was gradual, but there is no plumber's report on file."
+        }
+      ]
+    },
+    {
+      "id": "diff",
+      "lines": [
+        {
+          "cap": "One click shows the proof: the agreed wording next to the quoted wording.",
+          "say": "One click shows the proof. The agreed wording, next to the quoted wording."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "lines": [
+        {
+          "cap": "Now the handler tries to decline anyway. Jira itself refuses.",
+          "say": "Now the handler tries to decline anyway. Jira itself refuses."
+        },
+        {
+          "cap": "Three arguments are unanswered. Each one must be rebutted, with a reason, or conceded.",
+          "say": "Three arguments are unanswered. Each one must be rebutted, with a reason, or conceded."
+        }
+      ]
+    },
+    {
+      "id": "settle",
+      "lines": [
+        {
+          "cap": "The handler checks, and concedes argument one: the clause really was not there.",
+          "say": "The handler checks, and concedes argument one. The clause really was not there."
+        },
+        {
+          "cap": "Now this decline is blocked: it cannot rest on a clause the customer never agreed to.",
+          "say": "Now this decline is blocked. It cannot rest on a clause the customer never agreed to."
+        },
+        {
+          "cap": "So the claim is settled, and The Advocate drafts the letter to the customer, in plain words.",
+          "say": "So the claim is settled, and The Advocate drafts the letter to the customer, in plain words."
+        }
+      ]
+    },
+    {
+      "id": "fair",
+      "lines": [
+        {
+          "cap": "It is not a 'never decline' button. On the next claim, the handler rebuts every argument with a reason.",
+          "say": "It is not a never decline button. On the next claim, the handler rebuts every argument with a reason."
+        },
+        {
+          "cap": "Every argument is answered, so Jira lets that decline go out. The gate asks for answers, not a particular outcome.",
+          "say": "Every argument is answered, so Jira lets that decline go out. The gate asks for answers, not a particular outcome."
+        }
+      ]
+    },
+    {
+      "id": "outcomes",
+      "lines": [
+        {
+          "cap": "Fair Outcomes shows the whole picture: which clauses declines lean on, and how they end.",
+          "say": "Fair Outcomes shows the whole picture. Which clauses declines lean on, and how they end."
+        },
+        {
+          "cap": "A backtest re-runs past decisions against the wording in force at the time. In the demo data, it flags 8 of the 9 declines that were later overturned.",
+          "say": "A backtest re-runs past decisions against the wording in force at the time. In the demo data, it flags eight of the nine declines that were later overturned."
+        },
+        {
+          "cap": "And one click publishes a board pack to Confluence.",
+          "say": "And one click publishes a board pack to Confluence."
+        }
+      ]
+    },
+    {
+      "id": "rovo",
+      "lines": [
+        {
+          "cap": "Handlers can also just ask the app's Rovo agent, which answers from the case itself.",
+          "say": "Handlers can also just ask the app's Rovo agent, which answers from the case itself."
+        },
+        {
+          "cap": "An admin connects it once. From then on, each review also goes into the Teamwork Graph, visible only to the people on the case. And the panel checks whether the person who answered is independent of the proposer.",
+          "say": "An admin connects it once. From then on, each review also goes into the Teamwork Graph, visible only to the people on the case. And the panel checks whether the person who answered is independent of the proposer."
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "lines": [
+        {
+          "cap": "Everything you just saw runs live on Jira Cloud and Confluence.",
+          "say": "Everything you just saw runs live on Jira Cloud and Confluence."
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "lines": [
+        {
+          "cap": "Under the hood: a Jira workflow gate, Confluence page history, JQL fields, a Teamwork Graph connector, a Rovo agent and an MCP server, all on Atlassian Forge.",
+          "say": "Under the hood: a Jira workflow gate, Confluence page history, J Q L fields, a Teamwork Graph connector, a Rovo agent, and an M C P server, all on Atlassian Forge."
+        },
+        {
+          "cap": "No AI decides a claim. Eight plain rules, 1,098 automated tests, and every argument shows its source.",
+          "say": "No A I decides a claim. Eight plain rules, one thousand and ninety-eight automated tests, and every argument shows its source."
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "lines": [
+        {
+          "cap": "The Advocate. Hear the customer's side before you say no.",
+          "say": "The Advocate. Hear the customer's side, before you say no."
+        }
+      ]
+    }
+  ]
+}

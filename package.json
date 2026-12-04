@@ -1,0 +1,20 @@
+{
+  "name": "atlassasian-hackathon-potential-winning-project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@forge/cli": "^16.0.0",
+    "node": "^24.23.0"
+  }
+}

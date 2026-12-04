@@ -1,0 +1,281 @@
+{
+  "id": "sr",
+  "voice": "af_heart",
+  "scenes": [
+    {
+      "id": "hook",
+      "lines": [
+        {
+          "file": "voice/sr/hook-1.wav",
+          "seconds": 4.8,
+          "cap": "Every month, companies pay outside agencies for work, from an invoice."
+        },
+        {
+          "file": "voice/sr/hook-2.wav",
+          "seconds": 4.275,
+          "cap": "A long list of lines: who worked, on what, for how many hours."
+        },
+        {
+          "file": "voice/sr/hook-3.wav",
+          "seconds": 2.325,
+          "cap": "But who actually checks each line?"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "lines": [
+        {
+          "file": "voice/sr/problem-1.wav",
+          "seconds": 6.6,
+          "cap": "Usually, nobody can. Checking one invoice by hand means opening dozens of tickets and timesheets."
+        },
+        {
+          "file": "voice/sr/problem-2.wav",
+          "seconds": 3.575,
+          "cap": "So invoices get paid as they are, mistakes and all."
+        },
+        {
+          "file": "voice/sr/problem-3.wav",
+          "seconds": 5.875,
+          "cap": "Or the whole invoice is frozen over one doubtful line, and the vendor waits weeks to be paid."
+        },
+        {
+          "file": "voice/sr/problem-4.wav",
+          "seconds": 11.075,
+          "cap": "Nearly one in five supplier invoices already hits an exception in accounts payable, and in the UK late payment costs businesses almost £11 billion a year."
+        }
+      ]
+    },
+    {
+      "id": "insight",
+      "lines": [
+        {
+          "file": "voice/sr/insight-1.wav",
+          "seconds": 4.65,
+          "cap": "Here is the thing: if your team works in Jira, the proof is already there."
+        },
+        {
+          "file": "voice/sr/insight-2.wav",
+          "seconds": 4.2,
+          "cap": "Every ticket, every hour logged, every comment, every bug."
+        }
+      ]
+    },
+    {
+      "id": "intro",
+      "lines": [
+        {
+          "file": "voice/sr/intro-1.wav",
+          "seconds": 2.775,
+          "cap": "Service Receipt is an app for Jira."
+        },
+        {
+          "file": "voice/sr/intro-2.wav",
+          "seconds": 5.2,
+          "cap": "It reads that proof, and checks every invoice line against it, before anyone pays."
+        }
+      ]
+    },
+    {
+      "id": "submit",
+      "lines": [
+        {
+          "file": "voice/sr/submit-1.wav",
+          "seconds": 5.45,
+          "cap": "Let's watch it work. The vendor, Brightline Digital, sends its November invoice."
+        },
+        {
+          "file": "voice/sr/submit-2.wav",
+          "seconds": 6.625,
+          "cap": "Thirty-four lines, $86,400. It arrives as a request in Jira."
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "lines": [
+        {
+          "file": "voice/sr/match-1.wav",
+          "seconds": 3.925,
+          "cap": "Service Receipt checks each line against the work in Jira."
+        },
+        {
+          "file": "voice/sr/match-2.wav",
+          "seconds": 3.75,
+          "cap": "Thirty lines match the work exactly. They turn green."
+        },
+        {
+          "file": "voice/sr/match-3.wav",
+          "seconds": 4.525,
+          "cap": "Four don't. They turn amber, and each one says why, in plain English."
+        }
+      ]
+    },
+    {
+      "id": "flags",
+      "lines": [
+        {
+          "file": "voice/sr/flags-1.wav",
+          "seconds": 4.775,
+          "cap": "Line 17 was already paid on October's invoice. Billed twice."
+        },
+        {
+          "file": "voice/sr/flags-2.wav",
+          "seconds": 3.175,
+          "cap": "Line 30 is work outside the agreed scope."
+        },
+        {
+          "file": "voice/sr/flags-3.wav",
+          "seconds": 4.1,
+          "cap": "Line 9: the person billed left no trace on that ticket."
+        },
+        {
+          "file": "voice/sr/flags-4.wav",
+          "seconds": 7.175,
+          "cap": "And line 34 is a milestone fee, due only once critical bugs are under control. They are not, yet."
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "lines": [
+        {
+          "file": "voice/sr/release-1.wav",
+          "seconds": 4.1,
+          "cap": "Now the important part: nothing clean waits for an argument."
+        },
+        {
+          "file": "voice/sr/release-2.wav",
+          "seconds": 6.95,
+          "cap": "One click releases the $77,280 nobody disputes, the same day."
+        }
+      ]
+    },
+    {
+      "id": "bugs",
+      "lines": [
+        {
+          "file": "voice/sr/bugs-1.wav",
+          "seconds": 4.975,
+          "cap": "When the team closes three critical bugs, Service Receipt re-checks Jira."
+        },
+        {
+          "file": "voice/sr/bugs-2.wav",
+          "seconds": 9.925,
+          "cap": "The milestone is now earned, and the amount in dispute drops from $9,120 to $6,720."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "lines": [
+        {
+          "file": "voice/sr/gate-1.wav",
+          "seconds": 3.125,
+          "cap": "Can the buyer simply cut the rest? Not yet."
+        },
+        {
+          "file": "voice/sr/gate-2.wav",
+          "seconds": 4.275,
+          "cap": "Last month, the vendor challenged a line, and the buyer never answered."
+        },
+        {
+          "file": "voice/sr/gate-3.wav",
+          "seconds": 5.775,
+          "cap": "So when someone approves the short-pay, Jira itself refuses, and says exactly why."
+        }
+      ]
+    },
+    {
+      "id": "fairpay",
+      "lines": [
+        {
+          "file": "voice/sr/fairpay-1.wav",
+          "seconds": 7.2,
+          "cap": "Fairness works both ways. Before anything is cut, Service Receipt looks for reasons a flagged line might be fine."
+        },
+        {
+          "file": "voice/sr/fairpay-2.wav",
+          "seconds": 8.75,
+          "cap": "We call it Fair-Pay. On line 9, it found that Leo commented on a related ticket in the same epic. So the buyer pays the line."
+        },
+        {
+          "file": "voice/sr/fairpay-3.wav",
+          "seconds": 7.7,
+          "cap": "It can also ask the Teamwork Graph, which walks the ticket's epic and finds a comment on a related ticket that names Leo."
+        },
+        {
+          "file": "voice/sr/fairpay-4.wav",
+          "seconds": 4.3,
+          "cap": "On line 30, the vendor explains the work, and the buyer agrees."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "lines": [
+        {
+          "file": "voice/sr/close-1.wav",
+          "seconds": 10.775,
+          "cap": "The buyer answers last month's contest, and now every question has an answer. The short-pay goes through: $4,800 for the line billed twice."
+        },
+        {
+          "file": "voice/sr/close-2.wav",
+          "seconds": 8.2,
+          "cap": "The rest is released, and the invoice closes. $81,600 paid, every dollar tied to real work."
+        }
+      ]
+    },
+    {
+      "id": "rovo",
+      "lines": [
+        {
+          "file": "voice/sr/rovo-1.wav",
+          "seconds": 5.875,
+          "cap": "Anyone can also just ask. Checkweigher, the app's Rovo agent, answers from the receipt."
+        },
+        {
+          "file": "voice/sr/rovo-2.wav",
+          "seconds": 11.725,
+          "cap": "An organization admin connects it once. From then on, each receipt is also written to the Teamwork Graph, visible only to the people working on that invoice, and Rovo Search finds it."
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "lines": [
+        {
+          "file": "voice/sr/live-1.wav",
+          "seconds": 6,
+          "cap": "Everything you just saw runs live on Jira Cloud, inside Jira's own screens and workflow."
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "lines": [
+        {
+          "file": "voice/sr/tech-1.wav",
+          "seconds": 10.575,
+          "cap": "It is built entirely on Atlassian Forge: a Jira workflow gate, Forge SQL, a Teamwork Graph connector, a Rovo agent and an MCP server."
+        },
+        {
+          "file": "voice/sr/tech-2.wav",
+          "seconds": 8.225,
+          "cap": "No AI decides money. Nine plain rules, 974 automated tests, and every number can be traced."
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "lines": [
+        {
+          "file": "voice/sr/outro-1.wav",
+          "seconds": 5.75,
+          "cap": "Service Receipt. Pay for the work that happened, and argue only about what is really in doubt."
+        }
+      ]
+    }
+  ]
+}

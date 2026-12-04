@@ -1,0 +1,4 @@
+invoice_number,vendor,period_start,period_end,line_no,kind,person,role,ticket,hours,rate,amount,milestone,description
+INV-T15,vendor-trap,2026-11-01,2026-11-30,1,TM,alice,dev,CHK-1,8,120.00,960.00,,Billing page
+INV-T15,vendor-trap,2026-11-01,2026-11-30,2,TM,bob,qa,CHK-2,-2,90.00,-180.00,,Negative hours
+INV-T15,vendor-trap,2026-11-01,2026-11-30,3,MILESTONE,,,,,,-2400.00,M1,Negative milestone

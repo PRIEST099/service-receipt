@@ -1,0 +1,44 @@
+# CI for apps/service-receipt (ARCHITECTURE.md section 8, M1: "CI runs npm test", and never the
+# Forge linter, which needs a login and a registered app id).
+#
+# GitHub Actions reads workflows only from <repo root>/.github/workflows/. This app may not write
+# outside its own directory (DECISIONS.md REV-13), so the workflow lives here and is installed by
+# copying it unchanged to .github/workflows/service-receipt.yml at the repo root. Every path below
+# is relative to the repo root. test/ci/ci.test.ts keeps this file honest.
+name: service-receipt
+
+on:
+  push:
+    paths:
+      - 'apps/service-receipt/**'
+      - '.github/workflows/service-receipt.yml'
+  pull_request:
+    paths:
+      - 'apps/service-receipt/**'
+      - '.github/workflows/service-receipt.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # The lowest version package.json "engines" allows, then each supported major.
+        node: ['22.12.0', '24', '26']
+    defaults:
+      run:
+        working-directory: apps/service-receipt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: apps/service-receipt/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test

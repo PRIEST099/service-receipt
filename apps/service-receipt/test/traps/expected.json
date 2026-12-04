@@ -1,0 +1,464 @@
+[
+  {
+    "id": "T01",
+    "title": "same ticket, two people",
+    "csv": "T01.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "SUPPORTED", "rules": [], "disputedCents": 0 }
+      ]
+    }
+  },
+  {
+    "id": "T02",
+    "title": "adjacent periods",
+    "csv": "T02.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "SUPPORTED", "rules": [], "disputedCents": 0 }
+      ]
+    }
+  },
+  {
+    "id": "T03",
+    "title": "partial period overlap",
+    "csv": "T03.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "UNSUPPORTED", "rules": ["BILLED_TWICE"], "disputedCents": 96000 },
+        { "lineNo": 2, "status": "UNSUPPORTED", "rules": ["BILLED_TWICE"], "disputedCents": 36000 },
+        { "lineNo": 3, "status": "SUPPORTED", "rules": [], "disputedCents": 0 }
+      ]
+    }
+  },
+  {
+    "id": "T04",
+    "title": "rate equal to card",
+    "csv": "T04.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "PARTIAL", "rules": ["RATE_DRIFT"], "disputedCents": 8 },
+        { "lineNo": 3, "status": "SUPPORTED", "rules": [], "disputedCents": 0 }
+      ]
+    }
+  },
+  {
+    "id": "T05",
+    "title": "role typo",
+    "csv": "T05.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "PARTIAL", "rules": ["RATE_DRIFT"], "disputedCents": 24000 },
+        { "lineNo": 3, "status": "SUPPORTED", "rules": [], "disputedCents": 0 }
+      ]
+    }
+  },
+  {
+    "id": "T06",
+    "title": "reopened old ticket",
+    "csv": "T06.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "UNSUPPORTED", "rules": ["ACCEPTED_BEFORE_PERIOD"], "disputedCents": 36000 },
+        { "lineNo": 3, "status": "SUPPORTED", "rules": [], "disputedCents": 0 }
+      ]
+    }
+  },
+  {
+    "id": "T07",
+    "title": "milestone at threshold",
+    "csv": "T07.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 3, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 4, "status": "PARTIAL", "rules": ["ACCEPTANCE_NOT_MET"], "disputedCents": 50000 }
+      ]
+    }
+  },
+  {
+    "id": "T08",
+    "title": "cap exactly reached",
+    "csv": "T08.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "SUPPORTED", "rules": [], "disputedCents": 0 }
+      ]
+    }
+  },
+  {
+    "id": "T09",
+    "title": "worklog created in the submit second",
+    "csv": "T09.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "PARTIAL", "rules": ["LATE_EVIDENCE"], "disputedCents": 9000 }
+      ]
+    }
+  },
+  {
+    "id": "T10",
+    "title": "grace-day edge",
+    "csv": "T10.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "PARTIAL", "rules": ["LATE_EVIDENCE"], "disputedCents": 18000 }
+      ]
+    }
+  },
+  {
+    "id": "T11",
+    "title": "zero-hour line",
+    "csv": "T11.csv",
+    "expect": {
+      "skipped": [
+        { "row": 3, "reason": "AMOUNT" }
+      ],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 3, "status": "SUPPORTED", "rules": [], "disputedCents": 0 }
+      ]
+    }
+  },
+  {
+    "id": "T12",
+    "title": "unknown ticket",
+    "csv": "T12.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "UNSUPPORTED", "rules": ["OUT_OF_SCOPE"], "disputedCents": 96000 },
+        { "lineNo": 2, "status": "UNSUPPORTED", "rules": ["OUT_OF_SCOPE"], "disputedCents": 36000 },
+        { "lineNo": 3, "status": "UNSUPPORTED", "rules": ["OUT_OF_SCOPE"], "disputedCents": 24000 },
+        { "lineNo": 4, "status": "SUPPORTED", "rules": [], "disputedCents": 0 }
+      ]
+    }
+  },
+  {
+    "id": "T13",
+    "title": "lowercase key",
+    "csv": "T13.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 3, "status": "UNSUPPORTED", "rules": ["BILLED_TWICE"], "disputedCents": 24000 }
+      ]
+    }
+  },
+  {
+    "id": "T14",
+    "title": "duplicate inside one invoice",
+    "csv": "T14.csv",
+    "expect": {
+      "skipped": [
+        { "row": 4, "reason": "DUPLICATE" }
+      ],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 3, "status": "UNSUPPORTED", "rules": ["BILLED_TWICE"], "disputedCents": 96000 }
+      ]
+    }
+  },
+  {
+    "id": "T15",
+    "title": "negative line",
+    "csv": "T15.csv",
+    "expect": {
+      "skipped": [
+        { "row": 3, "reason": "NEGATIVE" },
+        { "row": 4, "reason": "NEGATIVE" }
+      ],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 }
+      ]
+    }
+  },
+  {
+    "id": "T16",
+    "title": "two milestones on one JQL",
+    "csv": "T16.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "PARTIAL", "rules": ["ACCEPTANCE_NOT_MET"], "disputedCents": 120000 },
+        { "lineNo": 3, "status": "UNSUPPORTED", "rules": ["BILLED_TWICE"], "disputedCents": 240000 }
+      ]
+    }
+  },
+  {
+    "id": "T17",
+    "title": "roster start after period",
+    "csv": "T17.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "UNSUPPORTED", "rules": ["NOT_ON_ROSTER"], "disputedCents": 36000 },
+        { "lineNo": 3, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 4, "status": "UNSUPPORTED", "rules": ["NOT_ON_ROSTER"], "disputedCents": 18000 },
+        { "lineNo": 5, "status": "UNSUPPORTED", "rules": ["NOT_ON_ROSTER"], "disputedCents": 12000 }
+      ]
+    }
+  },
+  {
+    "id": "T18",
+    "title": "200 lines",
+    "csv": "T18.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 3, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 4, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 5, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 6, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 7, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 8, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 9, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 10, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 11, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 12, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 13, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 14, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 15, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 16, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 17, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 18, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 19, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 20, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 21, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 22, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 23, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 24, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 25, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 26, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 27, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 28, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 29, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 30, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 31, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 32, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 33, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 34, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 35, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 36, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 37, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 38, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 39, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 40, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 41, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 42, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 43, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 44, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 45, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 46, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 47, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 48, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 49, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 50, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 51, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 52, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 53, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 54, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 55, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 56, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 57, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 58, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 59, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 60, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 61, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 62, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 63, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 64, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 65, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 66, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 67, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 68, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 69, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 70, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 71, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 72, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 73, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 74, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 75, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 76, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 77, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 78, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 79, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 80, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 81, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 82, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 83, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 84, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 85, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 86, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 87, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 88, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 89, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 90, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 91, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 92, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 93, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 94, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 95, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 96, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 97, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 98, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 99, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 100, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 101, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 102, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 103, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 104, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 105, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 106, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 107, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 108, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 109, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 110, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 111, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 112, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 113, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 114, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 115, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 116, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 117, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 118, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 119, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 120, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 121, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 122, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 123, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 124, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 125, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 126, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 127, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 128, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 129, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 130, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 131, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 132, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 133, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 134, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 135, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 136, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 137, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 138, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 139, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 140, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 141, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 142, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 143, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 144, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 145, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 146, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 147, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 148, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 149, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 150, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 151, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 152, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 153, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 154, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 155, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 156, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 157, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 158, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 159, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 160, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 161, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 162, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 163, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 164, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 165, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 166, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 167, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 168, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 169, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 170, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 171, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 172, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 173, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 174, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 175, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 176, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 177, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 178, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 179, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 180, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 181, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 182, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 183, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 184, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 185, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 186, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 187, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 188, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 189, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 190, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 191, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 192, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 193, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 194, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 195, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 196, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 197, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 198, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 199, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 200, "status": "SUPPORTED", "rules": [], "disputedCents": 0 }
+      ]
+    }
+  },
+  {
+    "id": "T19",
+    "title": "currency symbol",
+    "csv": "T19.csv",
+    "expect": {
+      "skipped": [
+        { "row": 4, "reason": "RATE" }
+      ],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 4, "status": "SUPPORTED", "rules": [], "disputedCents": 0 }
+      ]
+    }
+  },
+  {
+    "id": "T20",
+    "title": "resubmission after credit",
+    "csv": "T20.csv",
+    "expect": {
+      "skipped": [],
+      "lines": [
+        { "lineNo": 1, "status": "SUPPORTED", "rules": [], "disputedCents": 0 },
+        { "lineNo": 2, "status": "UNSUPPORTED", "rules": ["BILLED_TWICE"], "disputedCents": 96000 },
+        { "lineNo": 3, "status": "SUPPORTED", "rules": [], "disputedCents": 0 }
+      ]
+    }
+  }
+]

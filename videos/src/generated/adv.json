@@ -1,0 +1,251 @@
+{
+  "id": "adv",
+  "voice": "af_bella",
+  "scenes": [
+    {
+      "id": "hook",
+      "lines": [
+        {
+          "file": "voice/adv/hook-1.wav",
+          "seconds": 8.1,
+          "cap": "Your home insurance claim is declined. The letter says: clause 4.7, gradual leaks are not covered."
+        },
+        {
+          "file": "voice/adv/hook-2.wav",
+          "seconds": 4.525,
+          "cap": "But when you bought the policy, clause 4.7 did not exist."
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "lines": [
+        {
+          "file": "voice/adv/problem-1.wav",
+          "seconds": 5.025,
+          "cap": "Policy wording changes over time. Each version is called an edition."
+        },
+        {
+          "file": "voice/adv/problem-2.wav",
+          "seconds": 5.275,
+          "cap": "What binds you is the edition you agreed to, not the one on the website today."
+        },
+        {
+          "file": "voice/adv/problem-3.wav",
+          "seconds": 11.75,
+          "cap": "It really happens: the Financial Ombudsman has ruled on a claim declined with an exclusion that wasn't in the customer's edition. The insurer admitted it \"quoted the wrong policy\"."
+        },
+        {
+          "file": "voice/adv/problem-4.wav",
+          "seconds": 13.675,
+          "cap": "In 2024/25 the ombudsman upheld 41% of buildings-insurance complaints, and each case can cost the insurer up to £680 in fees, before any redress."
+        }
+      ]
+    },
+    {
+      "id": "intro",
+      "lines": [
+        {
+          "file": "voice/adv/intro-1.wav",
+          "seconds": 3.775,
+          "cap": "The Advocate is an app for Jira and Confluence."
+        },
+        {
+          "file": "voice/adv/intro-2.wav",
+          "seconds": 5.425,
+          "cap": "Before a claim is declined, it builds the strongest honest case for the customer."
+        },
+        {
+          "file": "voice/adv/intro-3.wav",
+          "seconds": 5.8,
+          "cap": "And Jira will not let the decline go out until a person has answered every argument."
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "lines": [
+        {
+          "file": "voice/adv/terms-1.wav",
+          "seconds": 7.375,
+          "cap": "First, the terms. The policy wording lives in Confluence, and every edit is kept in the page history."
+        },
+        {
+          "file": "voice/adv/terms-2.wav",
+          "seconds": 7.2,
+          "cap": "The Advocate reads that history into four editions, E1 to E4, each with the date it took effect."
+        }
+      ]
+    },
+    {
+      "id": "propose",
+      "lines": [
+        {
+          "file": "voice/adv/propose-1.wav",
+          "seconds": 9.2,
+          "cap": "Now, claim CLM-1: water damage, £12,845. A handler proposes to decline it."
+        },
+        {
+          "file": "voice/adv/propose-2.wav",
+          "seconds": 7.275,
+          "cap": "The Advocate reviews it at once. The customer agreed to edition E3. The decline quotes E4."
+        }
+      ]
+    },
+    {
+      "id": "arguments",
+      "lines": [
+        {
+          "file": "voice/adv/arguments-1.wav",
+          "seconds": 8.075,
+          "cap": "It finds three arguments for the customer, and gives this decline an overturn risk score of 78 out of 100."
+        },
+        {
+          "file": "voice/adv/arguments-2.wav",
+          "seconds": 7,
+          "cap": "One: clause 4.7 is not in the wording the customer agreed to. This one is decisive."
+        },
+        {
+          "file": "voice/adv/arguments-3.wav",
+          "seconds": 5.175,
+          "cap": "Two: three earlier, similar cases on this clause went the customer's way."
+        },
+        {
+          "file": "voice/adv/arguments-4.wav",
+          "seconds": 6.25,
+          "cap": "Three: the decline says the leak was gradual, but there is no plumber's report on file."
+        }
+      ]
+    },
+    {
+      "id": "diff",
+      "lines": [
+        {
+          "file": "voice/adv/diff-1.wav",
+          "seconds": 4.925,
+          "cap": "One click shows the proof: the agreed wording next to the quoted wording."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "lines": [
+        {
+          "file": "voice/adv/gate-1.wav",
+          "seconds": 4.925,
+          "cap": "Now the handler tries to decline anyway. Jira itself refuses."
+        },
+        {
+          "file": "voice/adv/gate-2.wav",
+          "seconds": 6.025,
+          "cap": "Three arguments are unanswered. Each one must be rebutted, with a reason, or conceded."
+        }
+      ]
+    },
+    {
+      "id": "settle",
+      "lines": [
+        {
+          "file": "voice/adv/settle-1.wav",
+          "seconds": 5.625,
+          "cap": "The handler checks, and concedes argument one: the clause really was not there."
+        },
+        {
+          "file": "voice/adv/settle-2.wav",
+          "seconds": 6.025,
+          "cap": "Now this decline is blocked: it cannot rest on a clause the customer never agreed to."
+        },
+        {
+          "file": "voice/adv/settle-3.wav",
+          "seconds": 6,
+          "cap": "So the claim is settled, and The Advocate drafts the letter to the customer, in plain words."
+        }
+      ]
+    },
+    {
+      "id": "fair",
+      "lines": [
+        {
+          "file": "voice/adv/fair-1.wav",
+          "seconds": 6.775,
+          "cap": "It is not a 'never decline' button. On the next claim, the handler rebuts every argument with a reason."
+        },
+        {
+          "file": "voice/adv/fair-2.wav",
+          "seconds": 8.325,
+          "cap": "Every argument is answered, so Jira lets that decline go out. The gate asks for answers, not a particular outcome."
+        }
+      ]
+    },
+    {
+      "id": "outcomes",
+      "lines": [
+        {
+          "file": "voice/adv/outcomes-1.wav",
+          "seconds": 6.35,
+          "cap": "Fair Outcomes shows the whole picture: which clauses declines lean on, and how they end."
+        },
+        {
+          "file": "voice/adv/outcomes-2.wav",
+          "seconds": 10.275,
+          "cap": "A backtest re-runs past decisions against the wording in force at the time. In the demo data, it flags 8 of the 9 declines that were later overturned."
+        },
+        {
+          "file": "voice/adv/outcomes-3.wav",
+          "seconds": 3.5,
+          "cap": "And one click publishes a board pack to Confluence."
+        }
+      ]
+    },
+    {
+      "id": "rovo",
+      "lines": [
+        {
+          "file": "voice/adv/rovo-1.wav",
+          "seconds": 5.95,
+          "cap": "Handlers can also just ask the app's Rovo agent, which answers from the case itself."
+        },
+        {
+          "file": "voice/adv/rovo-2.wav",
+          "seconds": 13.3,
+          "cap": "An admin connects it once. From then on, each review also goes into the Teamwork Graph, visible only to the people on the case. And the panel checks whether the person who answered is independent of the proposer."
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "lines": [
+        {
+          "file": "voice/adv/live-1.wav",
+          "seconds": 4.55,
+          "cap": "Everything you just saw runs live on Jira Cloud and Confluence."
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "lines": [
+        {
+          "file": "voice/adv/tech-1.wav",
+          "seconds": 12.675,
+          "cap": "Under the hood: a Jira workflow gate, Confluence page history, JQL fields, a Teamwork Graph connector, a Rovo agent and an MCP server, all on Atlassian Forge."
+        },
+        {
+          "file": "voice/adv/tech-2.wav",
+          "seconds": 9.15,
+          "cap": "No AI decides a claim. Eight plain rules, 1,098 automated tests, and every argument shows its source."
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "lines": [
+        {
+          "file": "voice/adv/outro-1.wav",
+          "seconds": 4.3,
+          "cap": "The Advocate. Hear the customer's side before you say no."
+        }
+      ]
+    }
+  ]
+}
