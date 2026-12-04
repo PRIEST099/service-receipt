@@ -1076,13 +1076,15 @@ export const Outcomes: React.FC<SceneProps> = ({ cue }) => {
 /* ---------- 11b. proof: the sealed outside tests ---------- */
 export const Proof: React.FC<SceneProps> = ({ cue }) => {
   const frame = useCurrentFrame();
-  const cBlind = cue(0, 'tested it blind');
+  const cBlind = cue(0, 'tested it');
   const c72 = cue(0, 'seventy-two');
   const cReal = cue(0, 'real ombudsman');
   const cSealed = cue(0, 'sealed and committed');
   const cBefore = cue(0, 'before the engine ran');
   const cWording = cue(1, 'On wording disputes');
   const c5of7 = cue(1, 'five of the seven');
+  const cThresh = cue(1, 'three of them');
+  const cAll = cue(1, 'Across all');
   const cEvery = cue(1, 'Every case');
   const cMisses = cue(1, 'misses and false alarms');
   const steps = [
@@ -1095,7 +1097,7 @@ export const Proof: React.FC<SceneProps> = ({ cue }) => {
     <CamStage keys={[{ at: -1, s: 1.05, y: 40, dur: 1 }, { at: 2, s: 1, y: 0, dur: 50 }, { at: cWording - 6, y: -40, s: 1.03, dur: 34 }, { at: cEvery - 4, y: -20, s: 1.02, dur: 40 }]}>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <Head at={cBlind - 4} size={44}>
-          <Icon name="scale" size={40} color={P} /> Tested blind, on real decisions
+          <Icon name="scale" size={40} color={P} /> Tested on real decisions it had never seen
         </Head>
         <div style={{ display: 'flex', alignItems: 'center', gap: 60, marginTop: 34 }}>
           <Pop at={c72 - 4}>
@@ -1135,10 +1137,13 @@ export const Proof: React.FC<SceneProps> = ({ cue }) => {
                 );
               })}
             </div>
-            <div style={{ fontSize: 40, fontWeight: 900, opacity: useT(c5of7 + 26, 10) }}>5 of 7 flagged</div>
+            <div style={{ fontSize: 40, fontWeight: 900, opacity: useT(c5of7 + 26, 10) }}>5 of 7 flagged<div style={{ fontSize: 24, fontWeight: 600, color: C.sub, marginTop: 6, opacity: useT(cThresh - 2, 10) }}>3 right at the threshold</div></div>
           </Card>
         </Pop>
-        <div style={{ display: 'flex', gap: 22, marginTop: 34 }}>
+        <Pop at={cAll - 4}>
+          <Pill color={P} style={{ fontSize: 30, marginTop: 30 }}>All 72: 7 of 24 overturns flagged · 0 false alarms in round 3</Pill>
+        </Pop>
+        <div style={{ display: 'flex', gap: 22, marginTop: 24 }}>
           <Pop at={cEvery - 4}>
             <Pill color={C.blue} style={{ fontSize: 28 }}><Icon name="doc" size={28} color={C.blue} /> every case published</Pill>
           </Pop>
