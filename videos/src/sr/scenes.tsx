@@ -233,7 +233,7 @@ export const Problem: React.FC<SceneProps> = ({ b, cue, frames }) => {
           <Say text="Usually, nobody can." from={tNobody} to={tNobody + 20} size={70} marks={{ nobody: C.red }} />
         </div>
         <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 700, transformOrigin: '50% 0%', transform: `translateY(${squeeze * -40}px) scale(${1 - squeeze * 0.45})`, opacity: 1 - squeeze * 0.45 }}>
-          <div style={{ position: 'absolute', top: 190, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
+          <div style={{ position: 'absolute', top: 250, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
             {Array.from({ length: 13 }).map((_, i) => {
               const sheet = i % 2 === 1;
               const k = sheet ? (i - 1) / 2 : i / 2;
@@ -994,7 +994,8 @@ export const FairPay: React.FC<SceneProps> = ({ b, cue, frames }) => {
   const tFlag = at(0, 'a flagged line');
   const tFine = at(0, 'might be fine');
   const tName = at(1, ['Fair-Pay', 'Fair Pay']);
-  const tLeo = at(1, 'Leo commented');
+  const tFound = at(1, 'a comment');
+  const tLeo = at(1, 'names Leo');
   const tRel = at(1, 'related ticket');
   const tEpic = at(1, 'same epic');
   const tPays = at(1, 'buyer pays');
@@ -1056,17 +1057,21 @@ export const FairPay: React.FC<SceneProps> = ({ b, cue, frames }) => {
                       )}
                       {found ? (
                         <Swap
-                          at={tLeo}
+                          at={tFound}
                           a={<span style={{ color: C.sub }}>{t}</span>}
                           b={
                             <span style={{ color: C.text, whiteSpace: 'nowrap', fontSize: 27 }}>
-                              Leo commented on a{' '}
+                              A comment on a{' '}
                               <Mark at={tRel} color={C.green}>
                                 related ticket
                               </Mark>
                               ,{' '}
                               <Mark at={tEpic} color={C.green}>
                                 same epic
+                              </Mark>
+                              ,{' '}
+                              <Mark at={tLeo} color={C.green}>
+                                names Leo
                               </Mark>
                             </span>
                           }

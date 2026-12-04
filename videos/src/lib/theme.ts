@@ -1,8 +1,20 @@
-import { loadFont } from '@remotion/google-fonts/Inter';
-import { loadFont as loadMono } from '@remotion/google-fonts/JetBrainsMono';
+import { continueRender, delayRender, staticFile } from 'remotion';
 
-export const { fontFamily } = loadFont('normal', { weights: ['400', '500', '600', '700', '800'], subsets: ['latin'] });
-export const { fontFamily: monoFamily } = loadMono('normal', { weights: ['400', '600'], subsets: ['latin'] });
+// Inter and JetBrains Mono (SIL Open Font License), bundled in public/fonts as the same Latin variable woff2 files
+// @remotion/google-fonts fetches, so a render never depends on the network.
+export const fontFamily = 'Inter';
+export const monoFamily = 'JetBrains Mono';
+if (typeof document !== 'undefined' && typeof FontFace !== 'undefined') {
+  const handle = delayRender('Loading bundled fonts');
+  const faces = [
+    new FontFace(fontFamily, `url(${staticFile('fonts/inter-latin.woff2')}) format('woff2')`, { weight: '100 900', style: 'normal' }),
+    new FontFace(monoFamily, `url(${staticFile('fonts/jetbrainsmono-latin.woff2')}) format('woff2')`, { weight: '100 800', style: 'normal' }),
+  ];
+  Promise.all(faces.map((f) => f.load()))
+    .then((loaded) => loaded.forEach((f) => document.fonts.add(f)))
+    .catch((e) => console.error('font load failed', e))
+    .finally(() => continueRender(handle));
+}
 
 export const C = {
   bg0: '#070D1C',

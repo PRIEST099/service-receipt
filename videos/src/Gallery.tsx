@@ -10,6 +10,8 @@ export interface GalleryItem {
   h: number;
   title: string;
   caption: string;
+  /** A results table instead of a screenshot (the sealed outside tests). */
+  stats?: { head: string[]; rows: string[][] };
 }
 
 export const GALLERY: GalleryItem[] = [
@@ -30,23 +32,59 @@ export const GALLERY: GalleryItem[] = [
   { app: 'adv', src: 'live/adv-05-independence.png', w: 282, h: 340, title: '5. Four-eyes check from the Teamwork Graph', caption: 'If the proposer, or someone in their team, rebutted an argument, the review is flagged as not independent.' },
   { app: 'adv', src: 'live/adv-06-declined.png', w: 520, h: 440, title: '6. Answers, not a set outcome', caption: 'CLM-2: every argument was answered with a reason, so Jira lets the decline go out.' },
   { app: 'adv', src: 'shots/adv-outcomes.png', w: 760, h: 630, title: '7. Fair Outcomes and the backtest', caption: 'Past decisions re-run against the wording in force at the time (seeded demo labels, shown as such).' },
-  { app: 'adv', src: 'shots/adv-rovo.png', w: 494, h: 600, title: '8. Ask The Advocate in Rovo', caption: 'The Rovo agent (also an MCP server) answers from the case: what changed in the clause the decline cites.' },
+  { app: 'adv', src: 'live/adv-08-rovo.png', w: 660, h: 1000, title: '8. Ask The Advocate in Rovo Chat', caption: 'Asked to check the decline letter, the agent answers from the case: clause 4.7 first appears in E4. “Decline allowed: No” describes the gate, not the claim’s status.' },
+  { app: 'adv', src: 'live/adv-07-letter.png', w: 1150, h: 560, title: '9. Read the decline letter before it goes out', caption: 'The quoted words are matched against every edition: they are in E4, not in E3. One click fills the review facts.' },
+  { app: 'adv', src: 'live/adv-09-search.png', w: 1180, h: 370, title: '10. Case reviews in the Teamwork Graph', caption: 'The connector writes each review as a Document, visible only to people on the case; Rovo Search finds it.' },
+  { app: 'adv', src: 'live/adv-10-confirm.png', w: 658, h: 690, title: '11. One write through Rovo, confirmed first', caption: 'The handler gives their own reason; Rovo shows “Please review → Answer argument” before anything is recorded.' },
+  { app: 'adv', src: 'live/adv-11-rebutted.png', w: 1160, h: 800, title: '12. Recorded as the handler, under the panel’s rules', caption: 'Argument 3 is rebutted with the handler’s words; Jira still refuses the decline while 1 and 2 are unanswered.' },
+  { app: 'adv', src: 'live/adv-12-commits.png', w: 1800, h: 850, title: '13. The order is in the public git history', caption: 'Each sealed test: the seal (cases, labels, hashes), then the engine’s predictions, then the score.' },
+  {
+    app: 'adv', src: '', w: 0, h: 0, title: '14. Tested blind on 48 real ombudsman decisions',
+    caption: 'Cases, labels and hashes committed before the engine ran, then predictions, then scores. Every case, miss and false alarm is published.',
+    stats: {
+      head: ['', 'Test 1 (engine 1.0)', 'Test 2 (engine 1.1, fresh)'],
+      rows: [
+        ['Published FOS decisions', '24', '24'],
+        ['Controls: decline upheld, term in wording', '8 of 8 quiet', '8 of 8 quiet'],
+        ['Overturns flagged', '1 of 5', '4 of 8'],
+        ['False alarms', '0 of 19', '5 of 16'],
+        ['Renewal-change overturns caught', '0 of 1 (rule added after)', '2 of 2'],
+      ],
+    },
+  },
 ];
 
 export const GalleryImage: React.FC<{ i: number }> = ({ i }) => {
   const item = GALLERY[i] ?? GALLERY[0]!;
   const accent = item.app === 'sr' ? C.green : C.purple;
-  const scale = Math.min(1.9, 640 / item.h, 1400 / item.w);
+  const scale = item.stats ? 1 : Math.min(1.9, 640 / item.h, 1400 / item.w);
   return (
     <AbsoluteFill style={{ background: `radial-gradient(120% 90% at 50% 0%, ${C.bg1} 0%, ${C.bg0} 70%)`, fontFamily, color: C.text, alignItems: 'center', justifyContent: 'center', gap: 26 }}>
       <div style={{ position: 'absolute', top: 28, left: 40, display: 'flex', alignItems: 'center', gap: 12, fontSize: 22, fontWeight: 700, color: C.sub }}>
         <div style={{ width: 14, height: 14, borderRadius: 4, background: accent }} />
-        {item.app === 'sr' ? 'Service Receipt' : 'The Advocate'} · real screen from Jira Cloud
+        {item.app === 'sr' ? 'Service Receipt' : 'The Advocate'} · {item.stats ? 'sealed outside tests, in the public repo' : 'real screen from Jira Cloud'}
       </div>
       <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: -1, marginTop: 30 }}>{item.title}</div>
-      <div style={{ borderRadius: 14, overflow: 'hidden', background: '#fff', boxShadow: `0 30px 80px rgba(0,0,0,0.55), 0 0 0 3px ${accent}66` }}>
-        <Img src={staticFile(item.src)} style={{ display: 'block', width: item.w * scale, height: item.h * scale }} />
-      </div>
+      {item.stats ? (
+        <div style={{ borderRadius: 18, overflow: 'hidden', background: C.bg1, boxShadow: `0 30px 80px rgba(0,0,0,0.55), 0 0 0 3px ${accent}66` }}>
+          <table style={{ borderCollapse: 'collapse', fontSize: 28 }}>
+            <thead>
+              <tr>{item.stats.head.map((h, k) => <th key={k} style={{ padding: '16px 28px', textAlign: k ? 'center' : 'left', color: accent, fontWeight: 800, borderBottom: `2px solid ${accent}55` }}>{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {item.stats.rows.map((r, j) => (
+                <tr key={j} style={{ background: j % 2 ? 'transparent' : 'rgba(255,255,255,0.03)' }}>
+                  {r.map((c, k) => <td key={k} style={{ padding: '14px 28px', textAlign: k ? 'center' : 'left', fontWeight: k ? 800 : 500, color: k ? C.text : C.sub }}>{c}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div style={{ borderRadius: 14, overflow: 'hidden', background: '#fff', boxShadow: `0 30px 80px rgba(0,0,0,0.55), 0 0 0 3px ${accent}66` }}>
+          <Img src={staticFile(item.src)} style={{ display: 'block', width: item.w * scale, height: item.h * scale }} />
+        </div>
+      )}
       <div style={{ fontSize: 28, color: C.sub, maxWidth: 1300, textAlign: 'center', lineHeight: 1.35 }}>{item.caption}</div>
     </AbsoluteFill>
   );

@@ -66,7 +66,7 @@ Entirely on Atlassian Forge: UI Kit issue panel and admin page, Forge SQL (18 ta
 - **The vendor side is simulated.** "Vendor contests (demo)" and "Vendor submits" are demo buttons. In the demo the buyer plays both parts. Vendor portal panels are not built.
 - **Install needs an organization admin**, because of the Teamwork Graph scopes. Five scopes exist mainly for "Set up demo"; JUDGES.md lists them.
 - **Fair-Pay evidence is a prompt, not proof of hours.** A comment near the work does not show the hours were worked. The buyer decides.
-- **The graph write is not verified live.** It waits for an organization admin to click Connect. The graph read is verified.
+- **The graph write needs an organization admin to click Connect** on each site. On our site it is connected and verified live (Dec 4): the receipt Document is written and Rovo Search finds it. The graph read is verified too.
 - **One site, one author.** Every live check ran on one development site. There is no outside run yet.
 
 ## Challenges

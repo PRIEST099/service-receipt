@@ -168,8 +168,8 @@
           "say": "Fairness works both ways. Before anything is cut, Service Receipt looks for reasons a flagged line might be fine."
         },
         {
-          "cap": "We call it Fair-Pay. On line 9, it found that Leo commented on a related ticket in the same epic. So the buyer pays the line.",
-          "say": "We call it Fair Pay. On line nine, it found that Leo commented on a related ticket, in the same epic. So the buyer pays the line."
+          "cap": "We call it Fair-Pay. On line 9, it found a comment on a related ticket, in the same epic, that names Leo. So the buyer pays the line.",
+          "say": "We call it Fair Pay. On line nine, it found a comment on a related ticket, in the same epic, that names Leo. So the buyer pays the line."
         },
         {
           "cap": "It can also ask the Teamwork Graph, which walks the ticket's epic and finds a comment on a related ticket that names Leo.",

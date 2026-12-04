@@ -35,7 +35,7 @@ if (!file) {
     offset = a / 30;
   }
   console.log(`rendering ${comp}${args.scene ? ` scene ${args.scene}` : ''} at low resolution…`);
-  execFileSync('npx', ['remotion', 'render', 'src/index.ts', comp, file, '--scale=0.34', '--muted', '--log=error', ...extra], { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'] });
+  execFileSync('npx', ['remotion', 'render', 'src/index.ts', comp, file, '--scale=0.25', '--muted', '--log=error', ...extra], { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'] });
 }
 
 const err = execFileSync('sh', ['-c', `ffmpeg -hide_banner -i "${file}" -vf "scale=480:-2,freezedetect=n=${noise}dB:d=${max}" -an -f null - 2>&1 || true`], { encoding: 'utf8' });

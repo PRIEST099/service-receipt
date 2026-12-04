@@ -8,12 +8,14 @@
         {
           "file": "voice/adv/hook-1.wav",
           "seconds": 8.1,
-          "cap": "Your home insurance claim is declined. The letter says: clause 4.7, gradual leaks are not covered."
+          "cap": "Your home insurance claim is declined. The letter says: clause 4.7, gradual leaks are not covered.",
+          "say": "Your home insurance claim is declined. The letter says: clause four point seven. Gradual leaks are not covered."
         },
         {
           "file": "voice/adv/hook-2.wav",
-          "seconds": 4.525,
-          "cap": "But when you bought the policy, clause 4.7 did not exist."
+          "seconds": 4.95,
+          "cap": "But in the policy you agreed to, clause 4.7 did not exist.",
+          "say": "But in the policy you agreed to, clause four point seven did not exist."
         }
       ]
     },
@@ -23,22 +25,26 @@
         {
           "file": "voice/adv/problem-1.wav",
           "seconds": 5.025,
-          "cap": "Policy wording changes over time. Each version is called an edition."
+          "cap": "Policy wording changes over time. Each version is called an edition.",
+          "say": "Policy wording changes over time. Each version is called an edition."
         },
         {
           "file": "voice/adv/problem-2.wav",
           "seconds": 5.275,
-          "cap": "What binds you is the edition you agreed to, not the one on the website today."
+          "cap": "What binds you is the edition you agreed to, not the one on the website today.",
+          "say": "What binds you is the edition you agreed to, not the one on the website today."
         },
         {
           "file": "voice/adv/problem-3.wav",
-          "seconds": 11.75,
-          "cap": "It really happens: the Financial Ombudsman has ruled on a claim declined with an exclusion that wasn't in the customer's edition. The insurer admitted it \"quoted the wrong policy\"."
+          "seconds": 7.725,
+          "cap": "It really happens. In one Financial Ombudsman decision, the insurer admitted it had \"quoted the wrong policy\".",
+          "say": "It really happens. In one Financial Ombudsman decision, the insurer admitted it had quoted the wrong policy."
         },
         {
           "file": "voice/adv/problem-4.wav",
-          "seconds": 13.675,
-          "cap": "In 2024/25 the ombudsman upheld 41% of buildings-insurance complaints, and each case can cost the insurer up to £680 in fees, before any redress."
+          "seconds": 11.5,
+          "cap": "In 2024/25 the ombudsman upheld 41% of buildings-insurance complaints, and each case can cost up to £680 in fees.",
+          "say": "In twenty twenty-four to twenty-five, the ombudsman upheld forty-one percent of buildings insurance complaints, and each case can cost up to six hundred and eighty pounds in fees."
         }
       ]
     },
@@ -48,17 +54,20 @@
         {
           "file": "voice/adv/intro-1.wav",
           "seconds": 3.775,
-          "cap": "The Advocate is an app for Jira and Confluence."
+          "cap": "The Advocate is an app for Jira and Confluence.",
+          "say": "The Advocate is an app for Jira and Confluence."
         },
         {
           "file": "voice/adv/intro-2.wav",
           "seconds": 5.425,
-          "cap": "Before a claim is declined, it builds the strongest honest case for the customer."
+          "cap": "Before a claim is declined, it builds the strongest honest case for the customer.",
+          "say": "Before a claim is declined, it builds the strongest honest case for the customer."
         },
         {
           "file": "voice/adv/intro-3.wav",
           "seconds": 5.8,
-          "cap": "And Jira will not let the decline go out until a person has answered every argument."
+          "cap": "And Jira will not let the decline go out until a person has answered every argument.",
+          "say": "And Jira will not let the decline go out, until a person has answered every argument."
         }
       ]
     },
@@ -68,12 +77,14 @@
         {
           "file": "voice/adv/terms-1.wav",
           "seconds": 7.375,
-          "cap": "First, the terms. The policy wording lives in Confluence, and every edit is kept in the page history."
+          "cap": "First, the terms. The policy wording lives in Confluence, and every edit is kept in the page history.",
+          "say": "First, the terms. The policy wording lives in Confluence, and every edit is kept in the page history."
         },
         {
           "file": "voice/adv/terms-2.wav",
           "seconds": 7.2,
-          "cap": "The Advocate reads that history into four editions, E1 to E4, each with the date it took effect."
+          "cap": "The Advocate reads that history into four editions, E1 to E4, each with the date it took effect.",
+          "say": "The Advocate reads that history into four editions, E one to E four, each with the date it took effect."
         }
       ]
     },
@@ -83,12 +94,20 @@
         {
           "file": "voice/adv/propose-1.wav",
           "seconds": 9.2,
-          "cap": "Now, claim CLM-1: water damage, £12,845. A handler proposes to decline it."
+          "cap": "Now, claim CLM-1: water damage, £12,845. A handler proposes to decline it.",
+          "say": "Now, claim C L M one. Water damage, twelve thousand, eight hundred and forty-five pounds. A handler proposes to decline it."
         },
         {
           "file": "voice/adv/propose-2.wav",
           "seconds": 7.275,
-          "cap": "The Advocate reviews it at once. The customer agreed to edition E3. The decline quotes E4."
+          "cap": "The Advocate reviews it at once. The customer agreed to edition E3. The decline quotes E4.",
+          "say": "The Advocate reviews it at once. The customer agreed to edition E three. The decline quotes E four."
+        },
+        {
+          "file": "voice/adv/propose-3.wav",
+          "seconds": 7.725,
+          "cap": "It can even read the decline letter: the words it quotes are only in E4, not in the wording the customer agreed to.",
+          "say": "It can even read the decline letter. The words it quotes are only in E four, not in the wording the customer agreed to."
         }
       ]
     },
@@ -98,22 +117,26 @@
         {
           "file": "voice/adv/arguments-1.wav",
           "seconds": 8.075,
-          "cap": "It finds three arguments for the customer, and gives this decline an overturn risk score of 78 out of 100."
+          "cap": "It finds three arguments for the customer, and gives this decline an overturn risk score of 78 out of 100.",
+          "say": "It finds three arguments for the customer, and gives this decline an overturn risk score of seventy-eight, out of a hundred."
         },
         {
           "file": "voice/adv/arguments-2.wav",
           "seconds": 7,
-          "cap": "One: clause 4.7 is not in the wording the customer agreed to. This one is decisive."
+          "cap": "One: clause 4.7 is not in the wording the customer agreed to. This one is decisive.",
+          "say": "One. Clause four point seven is not in the wording the customer agreed to. This one is decisive."
         },
         {
           "file": "voice/adv/arguments-3.wav",
           "seconds": 5.175,
-          "cap": "Two: three earlier, similar cases on this clause went the customer's way."
+          "cap": "Two: three earlier, similar cases on this clause went the customer's way.",
+          "say": "Two. Three earlier, similar cases on this clause went the customer's way."
         },
         {
           "file": "voice/adv/arguments-4.wav",
           "seconds": 6.25,
-          "cap": "Three: the decline says the leak was gradual, but there is no plumber's report on file."
+          "cap": "Three: the decline says the leak was gradual, but there is no plumber's report on file.",
+          "say": "Three. The decline says the leak was gradual, but there is no plumber's report on file."
         }
       ]
     },
@@ -123,7 +146,8 @@
         {
           "file": "voice/adv/diff-1.wav",
           "seconds": 4.925,
-          "cap": "One click shows the proof: the agreed wording next to the quoted wording."
+          "cap": "One click shows the proof: the agreed wording next to the quoted wording.",
+          "say": "One click shows the proof. The agreed wording, next to the quoted wording."
         }
       ]
     },
@@ -133,12 +157,14 @@
         {
           "file": "voice/adv/gate-1.wav",
           "seconds": 4.925,
-          "cap": "Now the handler tries to decline anyway. Jira itself refuses."
+          "cap": "Now the handler tries to decline anyway. Jira itself refuses.",
+          "say": "Now the handler tries to decline anyway. Jira itself refuses."
         },
         {
           "file": "voice/adv/gate-2.wav",
           "seconds": 6.025,
-          "cap": "Three arguments are unanswered. Each one must be rebutted, with a reason, or conceded."
+          "cap": "Three arguments are unanswered. Each one must be rebutted, with a reason, or conceded.",
+          "say": "Three arguments are unanswered. Each one must be rebutted, with a reason, or conceded."
         }
       ]
     },
@@ -148,17 +174,20 @@
         {
           "file": "voice/adv/settle-1.wav",
           "seconds": 5.625,
-          "cap": "The handler checks, and concedes argument one: the clause really was not there."
+          "cap": "The handler checks, and concedes argument one: the clause really was not there.",
+          "say": "The handler checks, and concedes argument one. The clause really was not there."
         },
         {
           "file": "voice/adv/settle-2.wav",
           "seconds": 6.025,
-          "cap": "Now this decline is blocked: it cannot rest on a clause the customer never agreed to."
+          "cap": "Now this decline is blocked: it cannot rest on a clause the customer never agreed to.",
+          "say": "Now this decline is blocked. It cannot rest on a clause the customer never agreed to."
         },
         {
           "file": "voice/adv/settle-3.wav",
           "seconds": 6,
-          "cap": "So the claim is settled, and The Advocate drafts the letter to the customer, in plain words."
+          "cap": "So the claim is settled, and The Advocate drafts the letter to the customer, in plain words.",
+          "say": "So the claim is settled, and The Advocate drafts the letter to the customer, in plain words."
         }
       ]
     },
@@ -168,12 +197,14 @@
         {
           "file": "voice/adv/fair-1.wav",
           "seconds": 6.775,
-          "cap": "It is not a 'never decline' button. On the next claim, the handler rebuts every argument with a reason."
+          "cap": "It is not a 'never decline' button. On the next claim, the handler rebuts every argument with a reason.",
+          "say": "It is not a never decline button. On the next claim, the handler rebuts every argument with a reason."
         },
         {
           "file": "voice/adv/fair-2.wav",
           "seconds": 8.325,
-          "cap": "Every argument is answered, so Jira lets that decline go out. The gate asks for answers, not a particular outcome."
+          "cap": "Every argument is answered, so Jira lets that decline go out. The gate asks for answers, not a particular outcome.",
+          "say": "Every argument is answered, so Jira lets that decline go out. The gate asks for answers, not a particular outcome."
         }
       ]
     },
@@ -183,17 +214,37 @@
         {
           "file": "voice/adv/outcomes-1.wav",
           "seconds": 6.35,
-          "cap": "Fair Outcomes shows the whole picture: which clauses declines lean on, and how they end."
+          "cap": "Fair Outcomes shows the whole picture: which clauses declines lean on, and how they end.",
+          "say": "Fair Outcomes shows the whole picture. Which clauses declines lean on, and how they end."
         },
         {
           "file": "voice/adv/outcomes-2.wav",
-          "seconds": 10.275,
-          "cap": "A backtest re-runs past decisions against the wording in force at the time. In the demo data, it flags 8 of the 9 declines that were later overturned."
+          "seconds": 4.85,
+          "cap": "A backtest re-runs past decisions against the wording in force at the time.",
+          "say": "A backtest re-runs past decisions against the wording in force at the time."
         },
         {
           "file": "voice/adv/outcomes-3.wav",
           "seconds": 3.5,
-          "cap": "And one click publishes a board pack to Confluence."
+          "cap": "And one click publishes a board pack to Confluence.",
+          "say": "And one click publishes a board pack to Confluence."
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "lines": [
+        {
+          "file": "voice/adv/proof-1.wav",
+          "seconds": 7.925,
+          "cap": "We also tested it blind on 48 real ombudsman decisions, sealed and committed before the engine ran.",
+          "say": "We also tested it blind, on forty-eight real ombudsman decisions, sealed and committed before the engine ran."
+        },
+        {
+          "file": "voice/adv/proof-2.wav",
+          "seconds": 8.95,
+          "cap": "On wording disputes it flagged 3 of the 4 overturned declines. Every case is published, misses and false alarms included.",
+          "say": "On wording disputes, it flagged three of the four overturned declines. Every case is published, misses and false alarms included."
         }
       ]
     },
@@ -202,23 +253,15 @@
       "lines": [
         {
           "file": "voice/adv/rovo-1.wav",
-          "seconds": 5.95,
-          "cap": "Handlers can also just ask the app's Rovo agent, which answers from the case itself."
+          "seconds": 13.3,
+          "cap": "An admin connects it once. From then on, each review also goes into the Teamwork Graph, visible only to the people on the case. And the panel checks whether the person who answered is independent of the proposer.",
+          "say": "An admin connects it once. From then on, each review also goes into the Teamwork Graph, visible only to the people on the case. And the panel checks whether the person who answered is independent of the proposer."
         },
         {
           "file": "voice/adv/rovo-2.wav",
-          "seconds": 13.3,
-          "cap": "An admin connects it once. From then on, each review also goes into the Teamwork Graph, visible only to the people on the case. And the panel checks whether the person who answered is independent of the proposer."
-        }
-      ]
-    },
-    {
-      "id": "live",
-      "lines": [
-        {
-          "file": "voice/adv/live-1.wav",
-          "seconds": 4.55,
-          "cap": "Everything you just saw runs live on Jira Cloud and Confluence."
+          "seconds": 9.225,
+          "cap": "Or handlers just ask the app's Rovo agent. It answers from the case, checks a decline letter, and records an answer once they confirm.",
+          "say": "Or handlers just ask the app's Rovo agent. It answers from the case, checks a decline letter, and records an answer once they confirm."
         }
       ]
     },
@@ -227,13 +270,15 @@
       "lines": [
         {
           "file": "voice/adv/tech-1.wav",
-          "seconds": 12.675,
-          "cap": "Under the hood: a Jira workflow gate, Confluence page history, JQL fields, a Teamwork Graph connector, a Rovo agent and an MCP server, all on Atlassian Forge."
+          "seconds": 11.1,
+          "cap": "Under the hood: a Jira workflow gate, Confluence page history, JQL fields, the Teamwork Graph, and Rovo with MCP, all on Atlassian Forge.",
+          "say": "Under the hood: a Jira workflow gate, Confluence page history, J Q L fields, the Teamwork Graph, and Rovo with M C P, all on Atlassian Forge."
         },
         {
           "file": "voice/adv/tech-2.wav",
-          "seconds": 9.15,
-          "cap": "No AI decides a claim. Eight plain rules, 1,098 automated tests, and every argument shows its source."
+          "seconds": 8.875,
+          "cap": "No AI decides a claim. Plain, published rules, over 1,100 automated tests, and every argument shows its source.",
+          "say": "No A I decides a claim. Plain, published rules, over eleven hundred automated tests, and every argument shows its source."
         }
       ]
     },
@@ -243,7 +288,8 @@
         {
           "file": "voice/adv/outro-1.wav",
           "seconds": 4.3,
-          "cap": "The Advocate. Hear the customer's side before you say no."
+          "cap": "The Advocate. Hear the customer's side before you say no.",
+          "say": "The Advocate. Hear the customer's side, before you say no."
         }
       ]
     }

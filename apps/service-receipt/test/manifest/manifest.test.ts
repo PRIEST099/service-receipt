@@ -55,7 +55,11 @@ describe('manifest.yml (core variant, M3 plus Rovo)', () => {
     const [c] = manifest.modules['graph:connector']!;
     expect(c).toMatchObject({ key: 'sr-receipts', name: 'Service Receipt receipts', objectTypes: ['atlassian:document'], datasource: { onConnectionChange: { function: 'graph-conn' } } });
     const icons = c!['icons'] as { light: string; dark: string };
-    for (const i of [icons.light, icons.dark]) expect(existsSync(root(`assets/${i.split(';')[1]}`)), i).toBe(true);
+    // Icons are inline SVG data URIs (Rovo Search could not load resource icons); each must decode to valid SVG.
+    for (const i of [icons.light, icons.dark]) {
+      expect(i.startsWith('data:image/svg+xml;base64,'), 'data URI').toBe(true);
+      expect(Buffer.from(i.split(',')[1]!, 'base64').toString('utf8')).toMatch(/^<svg[\s\S]*<\/svg>\s*$/);
+    }
     expect(fnByKey.get('graph-conn')!.handler).toBe('index.onGraphConnection');
   });
 

@@ -30,46 +30,65 @@ const CURSOR = `(() => {
   };
   if (document.documentElement) add(); else addEventListener('DOMContentLoaded', add);
   // Browser extensions in the recording profile (for example Grammarly) must not draw on the recorded page.
-  const hide = document.createElement('style');
-  hide.textContent = 'grammarly-extension, grammarly-desktop-integration, grammarly-popups, [data-grammarly-shadow-root], [class*="gr_-editor"] { display: none !important; }';
-  (document.head || document.documentElement).appendChild(hide);
+  try {
+    const hide = document.createElement('style');
+    hide.textContent = 'grammarly-extension, grammarly-desktop-integration, grammarly-mirror, grammarly-popups, #shadow-host-companion, [data-grammarly-shadow-root] { display: none !important; }';
+    const put = () => (document.head || document.documentElement).appendChild(hide);
+    if (document.head || document.documentElement) put(); else addEventListener('DOMContentLoaded', put);
+  } catch {}
   const quiet = (root) => {
     for (const el of root.querySelectorAll ? root.querySelectorAll('textarea, input, [contenteditable]') : []) {
       el.setAttribute('data-gramm', 'false'); el.setAttribute('data-gramm_editor', 'false'); el.setAttribute('data-enable-grammarly', 'false');
     }
     for (const el of root.querySelectorAll ? root.querySelectorAll('*') : []) if (el.tagName.startsWith('GRAMMARLY')) el.remove();
   };
-  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => {
+  if (document.documentElement) new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => {
     if (n.nodeType !== 1) return;
     if (n.tagName.startsWith('GRAMMARLY')) { n.remove(); return; }
     if (/^(TEXTAREA|INPUT)$/.test(n.tagName)) quiet(n.parentNode || n); else quiet(n);
   }))).observe(document.documentElement, { childList: true, subtree: true });
-  // Privacy: the signed-in owner's display name is shown as "Demo admin" in the recording. The name is read from
-  // Jira at run time and never stored in this project.
-  if (location.hostname.endsWith('.atlassian.net')) (async () => {
-    try {
-      const r = await fetch('/rest/api/3/myself', { credentials: 'include', headers: { Accept: 'application/json' } });
-      if (!r.ok) return;
-      const name = (await r.json()).displayName;
-      if (!name || name.length < 3) return;
-      // The full name first, then each part of it on its own (Rovo greets people by first name).
-      const parts = name.split(/\s+/).filter((w) => w.length >= 3);
-      const swap = (s) => parts.reduce((acc, w) => acc.split(w).join('Demo'), s.split(name).join('Demo admin'));
-      const rep = (n) => {
-        if (n.nodeType === 3) { if (parts.some((w) => n.nodeValue.includes(w))) n.nodeValue = swap(n.nodeValue); return; }
-        if (n.nodeType !== 1) return;
-        for (const a of ['aria-label', 'title', 'alt']) { const v = n.getAttribute(a); if (v && parts.some((w) => v.includes(w))) n.setAttribute(a, swap(v)); }
-        for (const c of n.childNodes) rep(c);
-      };
-      const start = () => {
-        rep(document.body);
-        new MutationObserver((ms) => { for (const m of ms) { if (m.type === 'characterData') rep(m.target); else m.addedNodes.forEach(rep); } })
-          .observe(document.body, { childList: true, subtree: true, characterData: true });
-      };
-      if (document.body) start(); else addEventListener('DOMContentLoaded', start);
-    } catch {}
-  })();
+  // Hide extension widgets drawn on the page (Grammarly, other helpers) every 300 ms, whatever their own styles say.
+  setInterval(() => {
+    for (const el of document.querySelectorAll('grammarly-extension, grammarly-desktop-integration, grammarly-mirror, grammarly-popups, #shadow-host-companion, [data-grammarly-shadow-root]')) {
+      el.style.setProperty('display', 'none', 'important');
+      el.style.setProperty('visibility', 'hidden', 'important');
+    }
+  }, 300);
 })();`;
+
+/**
+ * Privacy: the signed-in owner's display name shown as "Demo admin" (and each part of it as "Demo") in EVERY frame,
+ * embedded chat frames and open shadow roots included. The name is read from Jira at run time by open() and passed in
+ * memory only; it is never written to this project.
+ */
+function redactScript(name) {
+  return `(() => {
+  const name = ${JSON.stringify(name)};
+  const parts = name.split(/\\s+/).filter((w) => w.length >= 3);
+  if (!parts.length) return;
+  const swap = (s) => parts.reduce((acc, w) => acc.split(w).join('Demo'), s.split(name).join('Demo admin'));
+  const has = (s) => !!s && parts.some((w) => s.includes(w));
+  const seen = new WeakSet();
+  const rep = (n) => {
+    if (!n) return;
+    if (n.nodeType === 3) { if (has(n.nodeValue)) n.nodeValue = swap(n.nodeValue); return; }
+    if (n.nodeType !== 1 && n.nodeType !== 11) return;
+    if (n.nodeType === 1) {
+      for (const a of ['aria-label', 'title', 'alt', 'placeholder']) { const v = n.getAttribute(a); if (has(v)) n.setAttribute(a, swap(v)); }
+      if (n.shadowRoot && !seen.has(n.shadowRoot)) { seen.add(n.shadowRoot); watch(n.shadowRoot); }
+    }
+    for (const c of n.childNodes) rep(c);
+  };
+  const watch = (root) => {
+    rep(root);
+    new MutationObserver((ms) => { for (const m of ms) { if (m.type === 'characterData') rep(m.target); else m.addedNodes.forEach(rep); } })
+      .observe(root, { childList: true, subtree: true, characterData: true });
+  };
+  const start = () => watch(document.documentElement);
+  if (document.documentElement) start(); else addEventListener('DOMContentLoaded', start);
+  setInterval(() => rep(document.documentElement), 500);
+})();`;
+}
 
 /** Scrolls an element to the middle of the view with the page's own smooth scroll, so the motion is recorded. */
 export async function show(locator, wait = 1100) {
@@ -88,6 +107,12 @@ export async function open() {
   const ctx = browser.contexts()[0];
   await ctx.addInitScript(CURSOR);
   const page = await ctx.newPage();
+  // Read the owner's display name once (in memory only) and redact it in every frame from now on.
+  await page.goto(`${SITE}/rest/api/3/myself`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  let displayName = '';
+  try { displayName = JSON.parse(await page.locator('body').innerText()).displayName ?? ''; } catch {}
+  if (!displayName) throw new Error('could not read the display name to redact; not recording');
+  await ctx.addInitScript({ content: redactScript(displayName) });
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: VIEW.width, height: VIEW.height, deviceScaleFactor: 1.5, mobile: false });
   await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true }).catch(() => {});

@@ -87,9 +87,9 @@ No independent, primary figure was found for hours spent manually verifying time
 
 ### The Advocate
 1. UK consumers took 7,321 buildings-insurance complaints to the Financial Ombudsman in 2024/25, and 41% were upheld. [FOS, Annual complaints data 2024/25, 2 Jul 2025]
-2. Claim declines are the top reason for buildings-insurance complaints, at 41% of cases. [FOS, "Buildings insurance complaints hit 10-year high", 29 Aug 2024]
+2. Claim declines are the most common reason for buildings-insurance complaints (41% of them in April to June 2024; a different figure from the 41% uphold rate). [FOS, "Buildings insurance complaints hit 10-year high", 29 Aug 2024]
 3. The FCA itself says some home and travel policy wordings may be "unclear, inaccurate, or out-of-date". [FCA, Response to Which? super-complaint, Dec 2025]
-4. The Ombudsman has ruled on a household claim declined using an exclusion that was not in the customer's edition of the wording. The insurer admitted it "quoted the wrong policy". [FOS decision DRN7270146, 2018]
+4. The Ombudsman has ruled on a claim under the legal-expenses section of a household policy that was declined using an exclusion not in the customer's version of the wording. The insurer admitted it "quoted the wrong policy". The claim still failed on the correct wording; the ombudsman upheld the complaint in part and awarded £150 for the error and delay. [FOS decision DRN7270146, 2018]
 5. In 2024, insurers in the FCA's sample rejected 49% of storm claims, and only 32% led to a payment. [FCA, Home and travel claims handling review, Jul 2025]
 6. Every complaint that reaches the Ombudsman can cost the insurer up to £680 in case fees, before any redress. [FOS, Case fees page, 2026/27]
 7. The FCA has 6 Consumer Duty investigations open into insurers, 3 of them on poor claims handling in home and travel. [FCA, 19 Nov 2026]
