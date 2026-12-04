@@ -236,15 +236,15 @@
       "lines": [
         {
           "file": "voice/adv/proof-1.wav",
-          "seconds": 7.925,
-          "cap": "We also tested it blind on 48 real ombudsman decisions, sealed and committed before the engine ran.",
-          "say": "We also tested it blind, on forty-eight real ombudsman decisions, sealed and committed before the engine ran."
+          "seconds": 8.05,
+          "cap": "We also tested it blind on 72 real ombudsman decisions, sealed and committed before the engine ran.",
+          "say": "We also tested it blind, on seventy-two real ombudsman decisions, sealed and committed before the engine ran."
         },
         {
           "file": "voice/adv/proof-2.wav",
-          "seconds": 8.95,
-          "cap": "On wording disputes it flagged 3 of the 4 overturned declines. Every case is published, misses and false alarms included.",
-          "say": "On wording disputes, it flagged three of the four overturned declines. Every case is published, misses and false alarms included."
+          "seconds": 9.15,
+          "cap": "On wording disputes it flagged 5 of the 7 overturned declines. Every case is published, misses and false alarms included.",
+          "say": "On wording disputes, it flagged five of the seven overturned declines. Every case is published, misses and false alarms included."
         }
       ]
     },

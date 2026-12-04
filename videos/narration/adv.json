@@ -177,12 +177,12 @@
       "id": "proof",
       "lines": [
         {
-          "cap": "We also tested it blind on 48 real ombudsman decisions, sealed and committed before the engine ran.",
-          "say": "We also tested it blind, on forty-eight real ombudsman decisions, sealed and committed before the engine ran."
+          "cap": "We also tested it blind on 72 real ombudsman decisions, sealed and committed before the engine ran.",
+          "say": "We also tested it blind, on seventy-two real ombudsman decisions, sealed and committed before the engine ran."
         },
         {
-          "cap": "On wording disputes it flagged 3 of the 4 overturned declines. Every case is published, misses and false alarms included.",
-          "say": "On wording disputes, it flagged three of the four overturned declines. Every case is published, misses and false alarms included."
+          "cap": "On wording disputes it flagged 5 of the 7 overturned declines. Every case is published, misses and false alarms included.",
+          "say": "On wording disputes, it flagged five of the seven overturned declines. Every case is published, misses and false alarms included."
         }
       ]
     },

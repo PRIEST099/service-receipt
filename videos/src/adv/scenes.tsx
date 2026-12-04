@@ -1077,20 +1077,20 @@ export const Outcomes: React.FC<SceneProps> = ({ cue }) => {
 export const Proof: React.FC<SceneProps> = ({ cue }) => {
   const frame = useCurrentFrame();
   const cBlind = cue(0, 'tested it blind');
-  const c48 = cue(0, 'forty-eight');
+  const c72 = cue(0, 'seventy-two');
   const cReal = cue(0, 'real ombudsman');
   const cSealed = cue(0, 'sealed and committed');
   const cBefore = cue(0, 'before the engine ran');
   const cWording = cue(1, 'On wording disputes');
-  const c3of4 = cue(1, 'three of the four');
+  const c5of7 = cue(1, 'five of the seven');
   const cEvery = cue(1, 'Every case');
   const cMisses = cue(1, 'misses and false alarms');
   const steps = [
-    { icon: 'lock' as const, label: 'Sealed', sub: 'cases, labels, hashes', at: cSealed, c: C.blue },
+    { icon: 'lock' as const, label: 'Sealed', sub: 'cases and hashes', at: cSealed, c: C.blue },
     { icon: 'gauge' as const, label: 'Predicted', sub: 'engine run, committed', at: cBefore, c: P },
     { icon: 'check' as const, label: 'Scored', sub: 'against the sealed labels', at: cBefore + 18, c: C.green },
   ];
-  const dots = ['hit', 'hit', 'hit', 'miss'];
+  const dots = ['hit', 'hit', 'hit', 'hit', 'hit', 'miss', 'miss'];
   return (
     <CamStage keys={[{ at: -1, s: 1.05, y: 40, dur: 1 }, { at: 2, s: 1, y: 0, dur: 50 }, { at: cWording - 6, y: -40, s: 1.03, dur: 34 }, { at: cEvery - 4, y: -20, s: 1.02, dur: 40 }]}>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -1098,10 +1098,10 @@ export const Proof: React.FC<SceneProps> = ({ cue }) => {
           <Icon name="scale" size={40} color={P} /> Tested blind, on real decisions
         </Head>
         <div style={{ display: 'flex', alignItems: 'center', gap: 60, marginTop: 34 }}>
-          <Pop at={c48 - 4}>
+          <Pop at={c72 - 4}>
             <Card style={{ width: 430, padding: 30, textAlign: 'center' }} glow={alpha(P, 0.18)}>
               <div style={{ fontSize: 120, fontWeight: 900, lineHeight: 1 }}>
-                <Counter from={0} to={48} at={c48 - 2} dur={22} fmt={(n) => String(Math.round(n))} />
+                <Counter from={0} to={72} at={c72 - 2} dur={22} fmt={(n) => String(Math.round(n))} />
               </div>
               <div style={{ fontSize: 28, color: C.sub, marginTop: 10, opacity: useT(cReal - 2, 10) }}>published Financial Ombudsman decisions</div>
             </Card>
@@ -1122,20 +1122,20 @@ export const Proof: React.FC<SceneProps> = ({ cue }) => {
           </div>
         </div>
         <Pop at={cWording - 4}>
-          <Card style={{ marginTop: 40, width: 1200, padding: 30, display: 'flex', alignItems: 'center', gap: 34 }}>
+          <Card style={{ marginTop: 40, width: 1300, padding: 30, display: 'flex', alignItems: 'center', gap: 34 }}>
             <div style={{ fontSize: 32, fontWeight: 800, width: 360 }}>Wording disputes the ombudsman overturned</div>
-            <div style={{ display: 'flex', gap: 18 }}>
+            <div style={{ display: 'flex', gap: 14 }}>
               {dots.map((k, i) => {
-                const on = interpolate(frame, [c3of4 - 6 + i * 6, c3of4 + 2 + i * 6], [0, 1], clamp);
+                const on = interpolate(frame, [c5of7 - 6 + i * 5, c5of7 + 2 + i * 5], [0, 1], clamp);
                 const col = k === 'hit' ? C.green : C.red;
                 return (
-                  <div key={i} style={{ width: 70, height: 70, borderRadius: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `linear-gradient(${alpha(col, on)}, ${alpha(col, on)}), rgba(255,255,255,0.06)` }}>
-                    {on > 0.5 ? <Icon name={k === 'hit' ? 'check' : 'x'} size={40} color="#0B1020" stroke={3} /> : null}
+                  <div key={i} style={{ width: 58, height: 58, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `linear-gradient(${alpha(col, on)}, ${alpha(col, on)}), rgba(255,255,255,0.06)` }}>
+                    {on > 0.5 ? <Icon name={k === 'hit' ? 'check' : 'x'} size={34} color="#0B1020" stroke={3} /> : null}
                   </div>
                 );
               })}
             </div>
-            <div style={{ fontSize: 40, fontWeight: 900, opacity: useT(c3of4 + 20, 10) }}>3 of 4 flagged</div>
+            <div style={{ fontSize: 40, fontWeight: 900, opacity: useT(c5of7 + 26, 10) }}>5 of 7 flagged</div>
           </Card>
         </Pop>
         <div style={{ display: 'flex', gap: 22, marginTop: 34 }}>
