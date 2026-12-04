@@ -1405,8 +1405,10 @@ export const Tech: React.FC<SceneProps> = ({ b, cue, frames }) => {
   const tNumber = at(1, 'every number');
   const tTraced = at(1, 'traced');
   const times = TECH.map((t, i) => (t.phrase ? at(0, t.phrase) : i === 3 ? at(0, 'Forge SQL', 18) : i === 6 ? tServer + 10 : tTests - 4));
+  // The first card arrives with the line itself, so the opening second is never an empty stage.
+  times[0] = Math.min(times[0]!, tBuilt + 6);
   return (
-    <Cam frames={frames} push={0.02} keys={[[0, 1.03, 0, 30], [tBuilt, 1, 0, 0], [b[1]!, 1.01, 0, -20], [frames, 1.02, 0, -30]]}>
+    <Cam frames={frames} push={0.02} keys={[[0, 1.05, 0, 40], [tBuilt + 50, 1, 0, 0], [b[1]!, 1.01, 0, -20], [frames, 1.02, 0, -30]]}>
       <Stage>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 410px)', gap: 28 }}>
           {TECH.map((t, i) => (
