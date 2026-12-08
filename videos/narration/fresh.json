@@ -1,0 +1,123 @@
+{
+  "id": "fresh",
+  "voice": "af_bella",
+  "scenes": [
+    {
+      "id": "intro",
+      "lines": [
+        {
+          "cap": "Does The Advocate work for someone who has never seen it?",
+          "say": "Does The Advocate work for someone who has never seen it?"
+        },
+        {
+          "cap": "On December 8 we tested it: a second Atlassian account, a brand-new site, and the production install link from our judge guide.",
+          "say": "On December eighth we tested it: a second Atlassian account, a brand-new site, and the production install link from our judge guide."
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "lines": [
+        {
+          "cap": "First, a brand-new site under the second account: advocate-fresh-install.",
+          "say": "First, a brand-new site under the second account: advocate fresh install."
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "lines": [
+        {
+          "cap": "Then the install link. Pick the new site, tick Confluence, press Install.",
+          "say": "Then the install link. Pick the new site, tick Confluence, and press Install."
+        },
+        {
+          "cap": "Jira installs first, then Confluence. Both report: installation successful.",
+          "say": "Jira installs first, then Confluence. Both report: installation successful."
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "lines": [
+        {
+          "cap": "In Jira's admin settings the app checks itself first: storage, Confluence, and 20 of 20 engine self-test cases.",
+          "say": "In Jira's admin settings, the app checks itself first: storage, Confluence, and twenty of twenty engine self-test cases."
+        },
+        {
+          "cap": "Then one button sets up the demo: the policy wording as real Confluence page versions, a claims project and 30 claims.",
+          "say": "Then one button sets up the demo: the policy wording as real Confluence page versions, a claims project, and thirty claims."
+        }
+      ]
+    },
+    {
+      "id": "bug",
+      "lines": [
+        {
+          "cap": "And the fresh site found a real bug. Step 4 stopped: new sites no longer offer the project template our older site was built on.",
+          "say": "And the fresh site found a real bug. Step four stopped: new sites no longer offer the project template our older site was built on."
+        },
+        {
+          "cap": "We fixed it the same day, shipped version 3.6.0, and ran setup again. This time step 4 went through, and setup finished.",
+          "say": "We fixed it the same day, shipped version three point six point zero, and ran setup again. This time step four went through, and setup finished."
+        }
+      ]
+    },
+    {
+      "id": "clm1",
+      "lines": [
+        {
+          "cap": "Now the judge path. The handler proposes declining claim CLM-1, and The Advocate reviews it at once: overturn risk score 78 out of 100.",
+          "say": "Now the judge path. The handler proposes declining claim C L M one, and The Advocate reviews it at once: overturn risk score seventy-eight out of one hundred."
+        },
+        {
+          "cap": "The decline cites clause 4.7 from edition E4. The customer agreed to edition E3, where that clause did not exist.",
+          "say": "The decline cites clause four point seven from edition E four. The customer agreed to edition E three, where that clause did not exist."
+        },
+        {
+          "cap": "Jira refuses the decline while any point is unanswered. The handler concedes point 1, The Advocate drafts a letter for the customer, and the claim is settled.",
+          "say": "Jira refuses the decline while any point is unanswered. The handler concedes point one, The Advocate drafts a letter for the customer, and the claim is settled."
+        }
+      ]
+    },
+    {
+      "id": "clm2",
+      "lines": [
+        {
+          "cap": "On CLM-2 the score is 75. The handler answers all three points in their own words.",
+          "say": "On C L M two, the score is seventy-five. The handler answers all three points in their own words."
+        },
+        {
+          "cap": "Now the decline may go out. But each answer is flagged as not an independent review: the person who proposed the decline rebutted it themselves.",
+          "say": "Now the decline may go out. But each answer is flagged as not an independent review: the person who proposed the decline rebutted it themselves."
+        }
+      ]
+    },
+    {
+      "id": "outcomes",
+      "lines": [
+        {
+          "cap": "Fair Outcomes adds it up: 1 open, 14 declined, 15 settled, £165,698 in all.",
+          "say": "Fair Outcomes adds it up: one open, fourteen declined, fifteen settled, one hundred and sixty-five thousand, six hundred and ninety-eight pounds in all."
+        },
+        {
+          "cap": "On the demo's seeded labels, the backtest flags 8 of 9 later-overturned declines, with 2 false alarms. The board pack goes to Confluence in one click.",
+          "say": "On the demo's seeded labels, the backtest flags eight of nine later-overturned declines, with two false alarms. The board pack goes to Confluence in one click."
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "lines": [
+        {
+          "cap": "Every figure matched the judge guide. Not yet checked on this site: the Rovo agent, because turning Rovo on there starts usage billing.",
+          "say": "Every figure matched the judge guide. Not yet checked on this site: the Rovo agent, because turning Rovo on there starts usage billing."
+        },
+        {
+          "cap": "To try it yourself, use the install link in the judge guide, JUDGES.md.",
+          "say": "To try it yourself, use the install link in the judge guide, judges dot M D."
+        }
+      ]
+    }
+  ]
+}

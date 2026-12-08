@@ -6,7 +6,8 @@
     "voice": "node scripts/voice.mjs",
     "studio": "remotion studio src/index.ts",
     "render:sr": "remotion render src/index.ts ServiceReceipt out/service-receipt.mp4",
-    "render:adv": "remotion render src/index.ts Advocate out/the-advocate.mp4"
+    "render:adv": "remotion render src/index.ts Advocate out/the-advocate.mp4",
+    "render:fresh": "remotion render src/index.ts FreshInstall out/fresh-install.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.544",
