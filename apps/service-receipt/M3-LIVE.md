@@ -74,3 +74,9 @@ All 7 steps ran as the background job `seed-q`. Log: `seed-worker: done` at 14:5
 - **Push receipts now:** BL-20261203 (SRVI-3) "Pushed", index status "Not indexed yet" at first; BL-20261118 has no Jira request (seeded October history), so no Document. The message used to say "1 of 2 receipt(s) accepted", which read like a failure; it now names what was written and why the other was not.
 - **Rovo Search** ("Receipt invoice BL-20261203"): "Receipt: invoice BL-20261203 (Brightline Digital (demo vendor)) · Document · Updated 6 minutes ago … on Jira request SRVI-3. Status: closed. 34 lines: 34 settled".
 - **Icon:** Rovo Search showed the connector icon as a broken image, because it uses the manifest string as-is (`resource:sr-assets;graph-light.svg`). The manifest now carries the same SVG inline as a data URI (GRAPH-ICON).
+
+# Dec 17 2026: production 3.4.0, setup template fallback
+
+- **Why:** The Advocate's Dec 8 fresh-site run found that new sites no longer offer the classic service-project template, and Service Receipt's setup used only that one (`DECISIONS.md` D17-1).
+- **Deployed:** production 3.4.0. `forge eligibility -e production`: "The version of your app [3.4.0] that was just deployed to [production] is eligible for the Runs on Atlassian program." Offline: 976 tests.
+- **Not yet checked live:** production 3.4.0 has not been installed on a brand-new site; the CLI account is not an admin of the Dec 9 test site, so the install there was refused (403).

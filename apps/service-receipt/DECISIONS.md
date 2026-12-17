@@ -672,3 +672,14 @@ can never have a Document. `pushReceipts` now returns each invoice number with i
 "Written to the Teamwork Graph: BL-20261203. Not written (no Jira request, seeded as payment history): BL-20261118." and
 the status row for such an invoice says the same instead of "Not pushed yet". The connect instruction now follows the
 real admin path (Connectors → Add connector), verified live.
+
+## Dec 17 2026
+
+- **D17-1 "Set up demo" falls back through the service templates a site offers.** The Advocate's fresh-site run on
+Dec 8 showed that sites created now no longer offer `simplified-it-service-management`; Service Receipt created SRVI
+from that one template, so on a new site setup would stop at step 1. `createProject` now takes a template list
+(`SERVICE_TEMPLATES`, the same order The Advocate uses; `SOFTWARE_TEMPLATES` for CHK) and, when Jira answers "The
+project template specified does not exist", retries the same key with the next template; any other 400 still moves on
+to the next key. When none exists the step names the cause ("Is Jira Service Management installed?") instead of a
+raw Jira message. Two tests in `test/seed/jiraSeed.test.ts`; 976 tests. Deployed as production 3.4.0 (eligible for
+Runs on Atlassian). Not yet walked on a brand-new site.

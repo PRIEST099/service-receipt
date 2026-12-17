@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { demoFixture, demoLogicalKeys } from '../../src/core/fixtures/demo';
 import { matchInvoice } from '../../src/core/match';
 import type { JiraCall, JiraResponse } from '../../src/jira/client';
-import { jiraStarted, newSeedState, runSeed, siteFixture, type SeedDeps, type SeedState } from '../../src/seed/jiraSeed';
+import { jiraStarted, newSeedState, runSeed, SERVICE_TEMPLATES, siteFixture, type SeedDeps, type SeedState } from '../../src/seed/jiraSeed';
 import { memoryPorts } from '../fakes/memoryPorts';
 
 type Json = Record<string, unknown>;
@@ -19,6 +19,9 @@ class FakeJira {
   wf: Json = { id: 'wf-1', version: { versionNumber: 1, id: 'v1' }, statuses: [{ statusReference: '1', layout: { x: 0, y: 0 }, properties: {} }], transitions: [{ id: '1', type: 'INITIAL', toStatusReference: '1', links: [], name: 'Create', validators: [] }] };
   updates = 0;
   takenKeys = new Set(['CHK']);
+  /** Templates this fake site does not offer (newer sites dropped the classic service template). */
+  missingTemplates = new Set<string>();
+  templatesTried: string[] = [];
   failWorklogAt: number | null = null;
   nextId = 10000;
   counters = new Map<string, number>();
@@ -28,6 +31,8 @@ class FakeJira {
     const b = (body ?? {}) as Json;
     if (method === 'POST' && p === '/rest/api/3/project') {
       const key = String(b['key']);
+      this.templatesTried.push(String(b['projectTemplateKey']));
+      if (this.missingTemplates.has(String(b['projectTemplateKey']))) return { status: 400, body: { errorMessages: ['The project template specified does not exist.'] } };
       if (this.takenKeys.has(key)) return { status: 400, body: { errors: { projectKey: 'taken' } } };
       this.takenKeys.add(key);
       const proj = { id: String(++this.nextId), key, type: String(b['projectTypeKey']) };
@@ -190,6 +195,24 @@ describe('Set up demo (seed runner)', () => {
     for (const k of Object.keys(store.s!.steps)) (store.s!.steps as Record<string, string>)[k] = k === 'workflow' ? 'pending' : 'done';
     expect(await runSeed(deps(jira, ports, store, appData), 60_000)).toBe('done');
     expect([jira.issues.size, jira.worklogs.length, jira.comments.length, jira.updates]).toEqual(counts);
+  });
+
+  it('on a newer site without the classic service template, falls back to the next template the site offers', async () => {
+    jira.missingTemplates.add('com.atlassian.servicedesk:simplified-it-service-management');
+    expect(await runSeed(deps(jira, ports, store, appData), 60_000)).toBe('done');
+    expect(store.s!.invoiceProject?.key).toBe('SRVI'); // same key, next template
+    expect(jira.templatesTried.slice(0, 2)).toEqual([
+      'com.atlassian.servicedesk:simplified-it-service-management',
+      'com.atlassian.servicedesk:simplified-it-service-management-operations',
+    ]);
+  });
+
+  it('names the real cause when no service template exists (no Jira Service Management)', async () => {
+    for (const t of SERVICE_TEMPLATES) jira.missingTemplates.add(t);
+    expect(await runSeed(deps(jira, ports, store, appData), 60_000)).toBe('failed');
+    expect(store.s!.error).toMatchObject({ step: 'invoice-project' });
+    expect(store.s!.error?.message).toMatch(/offers none of the project templates it needs\. Is Jira Service Management installed\?/);
+    expect(jira.projects.size).toBe(0);
   });
 
   it('formats started times the way Jira expects', () => {

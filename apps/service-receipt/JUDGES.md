@@ -91,7 +91,7 @@ Five of the fifteen scopes exist mainly for the demo: `manage:jira-project`, `ma
 
 - **Forge only:** UI Kit issue panel and admin page, Forge SQL (18 tables), async event queues for matching and setup, a **Jira workflow validator** that gates "Short-pay approved" and "Invoice closed", an issue-updated trigger, Rovo agent, actions and MCP, and a **Teamwork Graph connector** plus graph reads for Fair-Pay.
 - **A deterministic engine:** integer cents, no floats; every rule is a pure function with a written reason and evidence links. No LLM decides money.
-- **Tests:** 974 automated tests: unit, property-based with fast-check, a 20-trap CSV suite, the golden judge path replayed end to end, an adversarial review suite, attribution tests with both kinds of people, and the own-data check against a fake Jira.
+- **Tests:** 976 automated tests: unit, property-based with fast-check, a 20-trap CSV suite, the golden judge path replayed end to end, an adversarial review suite, attribution tests with both kinds of people, and the own-data check against a fake Jira.
 - **Fair to both sides:** the buyer cannot short-pay while it owes the vendor an answer, and the vendor cannot invoice again while it owes the buyer one. Fair-Pay looks for counter-evidence before anything is cut.
 
 ## Remove the demo

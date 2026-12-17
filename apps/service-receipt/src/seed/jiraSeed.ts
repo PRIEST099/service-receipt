@@ -1,7 +1,7 @@
 // "Set up demo" (ARCHITECTURE.md section 7): resumable, idempotent steps that create the Jira half of the
 // demo and then the app data, recording progress in KVS `setup` so a retry never creates anything twice.
 //
-//   1 invoice-project   JSM project "Vendor Invoices" (company-managed ITSM template), its service desk,
+//   1 invoice-project   JSM project "Vendor Invoices" (company-managed service template, first the site offers), its service desk,
 //                       request type and request issue type
 //   2 checkout-project  company-managed software project "Checkout"
 //   3 issues            3 epics, 33 November and 11 October tickets, 8 open critical bugs (label sev-1);
@@ -79,15 +79,43 @@ export function jiraStarted(iso: string): string {
   return iso.replace(/Z$/, '+0000');
 }
 
-/** Create a project, trying each key until one is free. */
-async function createProject(call: JiraCall, body: Json, keys: string[], baseName: string): Promise<ProjectRef> {
+/** Service-project templates, newest-site fallbacks after the classic one (newer sites drop some; Dec 8 fresh-site run). */
+export const SERVICE_TEMPLATES = [
+  'com.atlassian.servicedesk:simplified-it-service-management',
+  'com.atlassian.servicedesk:simplified-it-service-management-operations',
+  'com.atlassian.servicedesk:simplified-internal-service-desk',
+  'com.atlassian.servicedesk:simplified-external-service-desk',
+  'com.atlassian.servicedesk:simplified-legal-service-desk',
+] as const;
+export const SOFTWARE_TEMPLATES = ['com.pyxis.greenhopper.jira:gh-simplified-kanban-classic', 'com.pyxis.greenhopper.jira:gh-simplified-scrum-classic'] as const;
+
+/** Jira's answer when a site does not offer a project template. */
+export function isMissingTemplate(body: unknown): boolean {
+  return /template specified does not exist/i.test(JSON.stringify(body ?? ''));
+}
+
+/**
+ * Create a project, trying each key until one is free. A template the site does not offer is dropped and the same
+ * key retried with the next one; any other 400 (key taken) moves on to the next key.
+ */
+async function createProject(call: JiraCall, body: Json, templates: readonly string[], keys: string[], baseName: string): Promise<ProjectRef> {
   let last = '';
-  for (const [i, key] of keys.entries()) {
+  let left = [...templates];
+  keys: for (const [i, key] of keys.entries()) {
     const name = i === 0 ? baseName : `${baseName} ${i + 1}`;
-    const r = await call('POST', route`/rest/api/3/project`, { ...body, key, name });
-    if (ok(r)) return { id: String(obj(r.body)['id']), key: String(obj(r.body)['key']) };
-    last = JSON.stringify(r.body).slice(0, 300);
-    if (r.status !== 400) break;
+    while (left.length > 0) {
+      const r = await call('POST', route`/rest/api/3/project`, { ...body, projectTemplateKey: left[0], key, name });
+      if (ok(r)) return { id: String(obj(r.body)['id']), key: String(obj(r.body)['key']) };
+      last = JSON.stringify(r.body).slice(0, 300);
+      if (r.status !== 400) break keys;
+      if (isMissingTemplate(r.body)) {
+        left = left.slice(1);
+        continue;
+      }
+      continue keys;
+    }
+    const product = body['projectTypeKey'] === 'service_desk' ? 'Jira Service Management' : 'Jira Software';
+    throw new Error(`could not create project ${baseName}: this site offers none of the project templates it needs. Is ${product} installed? Tried ${templates.map((t) => t.split(':')[1]).join(', ')}.`);
   }
   throw new Error(`could not create project ${baseName}: ${last}`);
 }
@@ -108,7 +136,8 @@ async function stepInvoiceProject(d: SeedDeps, s: SeedState): Promise<void> {
     (await existingProject(d.call, s.invoiceProject?.key)) ??
     (await createProject(
       d.call,
-      { projectTypeKey: 'service_desk', projectTemplateKey: 'com.atlassian.servicedesk:simplified-it-service-management', leadAccountId: s.actor, assigneeType: 'UNASSIGNED' },
+      { projectTypeKey: 'service_desk', leadAccountId: s.actor, assigneeType: 'UNASSIGNED' },
+      SERVICE_TEMPLATES,
       ['SRVI', 'SRVI2', 'SRVI3', 'SRVI4', 'SRVI5'],
       'Vendor Invoices (demo)',
     ));
@@ -128,7 +157,8 @@ async function stepCheckoutProject(d: SeedDeps, s: SeedState): Promise<void> {
     (await existingProject(d.call, s.checkoutProject?.key)) ??
     (await createProject(
       d.call,
-      { projectTypeKey: 'software', projectTemplateKey: 'com.pyxis.greenhopper.jira:gh-simplified-kanban-classic', leadAccountId: s.actor, assigneeType: 'UNASSIGNED' },
+      { projectTypeKey: 'software', leadAccountId: s.actor, assigneeType: 'UNASSIGNED' },
+      SOFTWARE_TEMPLATES,
       ['CHK', 'CHKD', 'SRCK', 'SRCK2', 'SRCK3'],
       'Checkout (demo)',
     ));
